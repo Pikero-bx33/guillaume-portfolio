@@ -182,7 +182,8 @@ export default async function ProjectPage({
         <ProjectActions
           backLabel={labels.back}
           githubLabel={labels.github}
-          demoLabel={labels.demo}
+          demoLabel={project.demoLabel ?? labels.demo}
+          demoNote={project.demoNote}
           backHref={`/${locale}#projects`}
           githubUrl={project.githubUrl}
           githubUrls={project.githubUrls}

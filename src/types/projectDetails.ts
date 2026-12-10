@@ -34,4 +34,6 @@ export type ProjectDetails = {
   }[];
 
   liveUrl?: string;
+  demoLabel?: string;
+  demoNote?: string;
 };

@@ -14,6 +14,17 @@ export const projectsContent: Record<Locale, ProjectsSectionContent> = {
 
     projects: [
       {
+        slug: "marketpilot-ai",
+        year: 2026,
+        title: "MarketPilot AI",
+        description:
+          "AI-assisted B2B prospecting app for comparing markets, finding merchants and qualifying prospects for a dropshipping offer with cited evidence.",
+        stack: ["Next.js", "TypeScript", "OpenAI", "MongoDB", "Better Auth"],
+        status: "featured",
+        hasCaseStudy: true,
+      },
+
+      {
         slug: "mynews",
         year: 2026,
         title: "myNews",
@@ -91,17 +102,6 @@ export const projectsContent: Record<Locale, ProjectsSectionContent> = {
         hasCaseStudy: true,
       },
 
-      /* {
-        slug: "todo-ai",
-        year: 2026,
-        title: "Todo AI",
-        description:
-          "Mobile task management project exploring React Native and AI-assisted features.",
-        stack: ["React Native", "Expo"],
-        status: "learning",
-        hasCaseStudy: false,
-      }, */
-
       {
         slug: "curio-lab",
         year: 2026,
@@ -148,6 +148,17 @@ export const projectsContent: Record<Locale, ProjectsSectionContent> = {
     inProgressLabel: "En cours",
 
     projects: [
+      {
+        slug: "marketpilot-ai",
+        year: 2026,
+        title: "MarketPilot AI",
+        description:
+          "Application de prospection B2B assistée par IA pour comparer les marchés, trouver des marchands et qualifier des prospects pour une offre de dropshipping à partir de sources citées.",
+        stack: ["Next.js", "TypeScript", "OpenAI", "MongoDB", "Better Auth"],
+        status: "featured",
+        hasCaseStudy: true,
+      },
+
       {
         slug: "mynews",
         year: 2026,

@@ -5,6 +5,7 @@ import { assemblyEndgameProject } from "./assembly-endgame";
 import { curioLabProject } from "./curio-lab";
 import { dishcoveryProject } from "./dishcovery";
 import { ecoProfsProject } from "./ecoprofs";
+import { marketPilotAiProject } from "./marketpilot-ai";
 import { myNewsProject } from "./mynews";
 import { portfolioProject } from "./portfolio";
 import { printForgeProject } from "./printforge";
@@ -14,6 +15,7 @@ export const projects: Record<
   string,
   Record<Locale, ProjectDetails>
 > = {
+  "marketpilot-ai": marketPilotAiProject,
   mynews: myNewsProject,
   printforge: printForgeProject,
   ecoprofs: ecoProfsProject,
