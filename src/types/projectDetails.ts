@@ -25,6 +25,7 @@ export type ProjectDetails = {
   nextSteps: string[];
 
   gallery?: ProjectImage[];
+  galleryCreditsUrl?: string;
 
   githubUrl?: string;
 

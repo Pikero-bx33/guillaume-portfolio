@@ -1,6 +1,8 @@
 import type { Locale } from "@/types/locale";
 import type { ProjectDetails } from "@/types/projectDetails";
 
+const galleryCreditsUrl = "https://github.com/Pikero-bx33/printforge/blob/e6eb007968c88c1ac52b0d3b2dbcb5b98815ae23/public/img/models/credits.html";
+
 export const printForgeProject: Record<Locale, ProjectDetails> = {
   en: {
     slug: "printforge",
@@ -74,11 +76,12 @@ export const printForgeProject: Record<Locale, ProjectDetails> = {
       "Deploy the application and introduce a CI/CD workflow.",
     ],
 
+    galleryCreditsUrl,
     gallery: [
       {
         src: "/images/projects/printforge/home.png",
-        alt: "PrintForge homepage",
-        caption: "Homepage and main navigation",
+        alt: "PrintForge catalog with different product illustrations",
+        caption: "Desktop catalog and model navigation",
         aspect: "landscape",
       },
       {
@@ -171,11 +174,12 @@ export const printForgeProject: Record<Locale, ProjectDetails> = {
       "Déployer l'application et mettre en place un workflow CI/CD.",
     ],
 
+    galleryCreditsUrl,
     gallery: [
       {
         src: "/images/projects/printforge/home.png",
-        alt: "Page d'accueil de PrintForge",
-        caption: "Page d'accueil et navigation principale",
+        alt: "Catalogue PrintForge avec des illustrations différentes pour les produits",
+        caption: "Catalogue desktop et navigation par modèle",
         aspect: "landscape",
       },
       {

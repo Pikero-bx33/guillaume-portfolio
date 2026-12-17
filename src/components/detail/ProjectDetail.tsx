@@ -252,6 +252,13 @@ export default function ProjectDetail({
               </figure>
             ))}
           </div>
+          {project.galleryCreditsUrl && (
+            <p className="text-sm text-muted">
+              <a className="underline underline-offset-2" href={project.galleryCreditsUrl}>
+                {locale === "fr" ? "Crédits des illustrations du catalogue" : "Catalog illustration credits"}
+              </a>
+            </p>
+          )}
         </DetailBand>
       )}
 
