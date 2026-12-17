@@ -13,7 +13,7 @@ export default function AboutHeader({
         {eyebrow}
       </p>
 
-      <h2 className="mt-3 v2-section-title v2-wide-title v2-about-title">
+      <h2 className="mt-3 v2-section-title v2-wide-title v2-fit-title">
         {title}
       </h2>
     </div>

@@ -19,7 +19,7 @@ export default function SkillsHeader({
         {title}
       </h2>
 
-      <p className="mt-5 max-w-2xl text-base leading-7 text-muted sm:text-lg sm:leading-8">
+      <p className="mt-5 text-base leading-7 text-muted sm:text-lg sm:leading-8">
         {description}
       </p>
     </div>

@@ -10,16 +10,16 @@ export default function BeyondHeader({
   description,
 }: BeyondHeaderProps) {
   return (
-    <div className="max-w-3xl">
+    <div>
       <p className="text-sm font-semibold uppercase tracking-[0.2em] text-ocean">
         {eyebrow}
       </p>
 
-      <h2 className="mt-3 v2-section-title">
+      <h2 className="mt-3 v2-section-title v2-wide-title">
         {title}
       </h2>
 
-      <p className="mt-4 leading-7 text-muted">
+      <p className="mt-5 text-base leading-7 text-muted sm:text-lg sm:leading-8">
         {description}
       </p>
     </div>

@@ -3,7 +3,11 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 
-import Arrow from "@/components/ui/Arrow";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import {
+  faAt, faBars, faBriefcase, faCompass, faFolderOpen, faLayerGroup, faUser, faXmark,
+  type IconDefinition,
+} from "@fortawesome/free-solid-svg-icons";
 import type { Locale } from "@/types/locale";
 import type { NavItem } from "@/types/navigation";
 
@@ -12,6 +16,15 @@ type HeaderProps = {
   locale: Locale;
   navigationBasePath?: string;
   alternateLocaleHref?: string;
+};
+
+const sectionIcons: Partial<Record<string, IconDefinition>> = {
+  "#about": faUser,
+  "#experience": faBriefcase,
+  "#skills": faLayerGroup,
+  "#projects": faFolderOpen,
+  "#beyond": faCompass,
+  "#contact": faAt,
 };
 
 export default function Header({
@@ -53,19 +66,30 @@ export default function Header({
   }, [navigation, navigationBasePath]);
 
   function renderNavigation(mobile = false) {
-    return navigation.map(({ href, label }) => (
-      <li key={href}>
-        <Link
-          href={navigationBasePath + href}
-          className={href === "#contact" && !mobile ? "v2-button v2-nav-contact" : "v2-nav-link"}
-          aria-current={activeSection === href.slice(1) ? "location" : undefined}
-          onClick={() => setIsMenuOpen(false)}
-        >
-          {label}
-          {(mobile || href === "#contact") && <Arrow />}
-        </Link>
-      </li>
-    ));
+    return navigation.map(({ href, label }) => {
+      const icon = sectionIcons[href];
+
+      return (
+        <li key={href}>
+          <Link
+            href={navigationBasePath + href}
+            className={mobile ? "v2-mobile-nav-link" : href === "#contact" ? "v2-button v2-nav-contact" : "v2-nav-link"}
+            aria-current={activeSection === href.slice(1) ? "location" : undefined}
+            onClick={() => setIsMenuOpen(false)}
+          >
+            {mobile && icon && (
+              <span className="v2-mobile-nav-icon">
+                <FontAwesomeIcon icon={icon} aria-hidden="true" className="size-4" />
+              </span>
+            )}
+            {label}
+            {!mobile && href === "#contact" && (
+              <FontAwesomeIcon icon={faAt} aria-hidden="true" className="v2-arrow size-4" />
+            )}
+          </Link>
+        </li>
+      );
+    });
   }
 
   return (
@@ -86,7 +110,7 @@ export default function Header({
           </span>
         </Link>
 
-        <nav aria-label={isFrench ? "Navigation principale" : "Main navigation"} className="hidden md:block">
+        <nav aria-label={isFrench ? "Navigation principale" : "Main navigation"} className="ml-auto hidden md:block">
           <ul className="flex items-center gap-0.5 lg:gap-1 xl:gap-3">{renderNavigation()}</ul>
         </nav>
 
@@ -122,9 +146,9 @@ export default function Header({
               : (isMenuOpen ? "Close menu" : "Open menu")}
             aria-expanded={isMenuOpen}
             aria-controls="mobile-navigation"
-            className="v2-button v2-burger size-11 p-0! text-xl! md:hidden!"
+            className="v2-button v2-burger size-11 p-0! md:hidden!"
           >
-            <span aria-hidden="true">{isMenuOpen ? "×" : "☰"}</span>
+            <FontAwesomeIcon icon={isMenuOpen ? faXmark : faBars} aria-hidden="true" className="size-5" />
           </button>
         </div>
       </div>
@@ -133,9 +157,9 @@ export default function Header({
         id="mobile-navigation"
         aria-label={isFrench ? "Navigation mobile" : "Mobile navigation"}
         hidden={!isMenuOpen}
-        className="v2-mobile-nav absolute inset-x-0 top-full max-h-[calc(100dvh-4.25rem)] overflow-auto bg-deep-blue py-4 text-white shadow-xl md:hidden"
+        className="v2-mobile-nav absolute inset-x-0 top-full max-h-[calc(100dvh-4.25rem)] overflow-auto py-4 shadow-xl md:hidden"
       >
-        <ul className="v2-container grid gap-1">{renderNavigation(true)}</ul>
+        <ul className="v2-container grid gap-1.5">{renderNavigation(true)}</ul>
       </nav>
     </header>
   );

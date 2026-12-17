@@ -2,6 +2,9 @@
 
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faChevronLeft, faChevronRight } from "@fortawesome/free-solid-svg-icons";
+
 type LearningCarouselProps = {
   title: string;
   previousLabel: string;
@@ -58,40 +61,38 @@ export default function LearningCarousel({
 
   return (
     <section aria-labelledby={titleId} className="mt-10">
-      <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
-        <h3 id={titleId} className="text-xl font-bold text-deep-blue">{title}</h3>
-        <div className="flex gap-2">
-          <button
-            type="button"
-            aria-label={previousLabel}
-            aria-controls={trackId}
-            className="v2-carousel-button"
-            disabled={edges.atStart}
-            onClick={() => move(-1)}
-          >
-            <span aria-hidden="true">←</span>
-          </button>
-          <button
-            type="button"
-            aria-label={nextLabel}
-            aria-controls={trackId}
-            className="v2-carousel-button"
-            disabled={edges.atEnd}
-            onClick={() => move(1)}
-          >
-            <span aria-hidden="true">→</span>
-          </button>
-        </div>
+      <h3 id={titleId} className="mb-3 text-xl font-bold text-deep-blue">{title}</h3>
+      <div className="v2-carousel">
+        <button
+          type="button"
+          aria-label={previousLabel}
+          aria-controls={trackId}
+          className="v2-carousel-button"
+          disabled={edges.atStart}
+          onClick={() => move(-1)}
+        >
+          <FontAwesomeIcon icon={faChevronLeft} aria-hidden="true" className="size-4" />
+        </button>
+        <ul
+          ref={track}
+          id={trackId}
+          tabIndex={0}
+          aria-labelledby={titleId}
+          className="v2-learning-track relative grid min-w-0 grid-flow-col auto-cols-[86%] gap-4 overflow-x-auto overscroll-x-contain px-1 pt-2 pb-3 md:auto-cols-[calc((100%-1rem)/2)] lg:auto-cols-[calc((100%-2rem)/3)]"
+        >
+          {children}
+        </ul>
+        <button
+          type="button"
+          aria-label={nextLabel}
+          aria-controls={trackId}
+          className="v2-carousel-button"
+          disabled={edges.atEnd}
+          onClick={() => move(1)}
+        >
+          <FontAwesomeIcon icon={faChevronRight} aria-hidden="true" className="size-4" />
+        </button>
       </div>
-      <ul
-        ref={track}
-        id={trackId}
-        tabIndex={0}
-        aria-labelledby={titleId}
-        className="v2-learning-track relative grid grid-flow-col auto-cols-[86%] gap-4 overflow-x-auto overscroll-x-contain px-1 pt-2 pb-3 md:auto-cols-[calc((100%-1rem)/2)] lg:auto-cols-[calc((100%-2rem)/3)]"
-      >
-        {children}
-      </ul>
     </section>
   );
 }

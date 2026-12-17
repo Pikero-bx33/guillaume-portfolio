@@ -17,7 +17,7 @@ export type Project = {
 
 export type ProjectsSectionContent = {
   eyebrow: string;
-  title: string;
+  title: [firstLine: string, secondLine: string];
   description: string;
   mainTitle: string
   learningTitle: string;
