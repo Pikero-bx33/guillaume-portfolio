@@ -13,7 +13,7 @@ export default function CareerTimeline({
   locale,
 }: CareerTimelineProps) {
   return (
-    <div className="mt-10 lg:grid lg:grid-cols-4 lg:gap-6">
+    <ol className="mt-10 lg:grid lg:grid-cols-4 lg:gap-6">
       {experiences.map((experience, index) => (
         <CareerItem
           key={`${experience.company}-${experience.year}`}
@@ -22,6 +22,6 @@ export default function CareerTimeline({
           locale={locale}
         />
       ))}
-    </div>
+    </ol>
   );
 }

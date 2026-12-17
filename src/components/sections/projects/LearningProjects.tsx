@@ -1,5 +1,6 @@
 import type { Locale } from "@/types/locale";
 import type { Project } from "@/types/project";
+import LearningCarousel from "./LearningCarousel";
 import ProjectCard from "./ProjectCard";
 
 type LearningProjectsProps = {
@@ -8,26 +9,20 @@ type LearningProjectsProps = {
   locale: Locale;
 };
 
-export default function LearningProjects({
-  projects,
-  title,
-  locale,
-}: LearningProjectsProps) {
-  return (
-    <div className="mt-10">
-      <h3 className="mb-6 text-xl font-bold text-deep-blue">
-        {title}
-      </h3>
+export default function LearningProjects({ projects, title, locale }: LearningProjectsProps) {
+  if (projects.length === 0) return null;
 
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-        {projects.map((project) => (
-          <ProjectCard
-            key={project.slug}
-            project={project}
-            locale={locale}
-          />
-        ))}
-      </div>
-    </div>
+  return (
+    <LearningCarousel
+      title={title}
+      previousLabel={locale === "fr" ? "Projet précédent" : "Previous project"}
+      nextLabel={locale === "fr" ? "Projet suivant" : "Next project"}
+    >
+      {projects.map((project) => (
+        <li key={project.slug} className="min-w-0 snap-start">
+          <ProjectCard project={project} locale={locale} />
+        </li>
+      ))}
+    </LearningCarousel>
   );
 }

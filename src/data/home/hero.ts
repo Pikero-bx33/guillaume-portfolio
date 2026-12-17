@@ -2,7 +2,7 @@ import type { Locale } from "@/types/locale";
 
 export type HeroContent = {
   eyebrow: string;
-  title: string;
+  title: [firstLine: string, secondLine: string];
   description: string;
   primaryCta: string;
   secondaryCta: string;
@@ -13,7 +13,7 @@ export type HeroContent = {
 export const heroContent: Record<Locale, HeroContent> = {
   en: {
     eyebrow: "Business minded. Tech empowered.",
-    title: "Business meets code.",
+    title: ["Business", "meets code"],
     description:
       "I connect business needs to digital products — with 15+ years in e-commerce and a full-stack JavaScript toolkit.",
     /* description:
@@ -26,7 +26,7 @@ export const heroContent: Record<Locale, HeroContent> = {
 
   fr: {
     eyebrow: "Culture business. Esprit tech.",
-    title: "Du business au code.",
+    title: ["Du business", "au code"],
     description:
       "Je relie les enjeux business aux produits digitaux — avec plus de 15 ans d’expérience en e-commerce et une boîte à outils full-stack JavaScript.",
     /* description:

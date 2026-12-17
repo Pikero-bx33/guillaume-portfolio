@@ -45,8 +45,10 @@ export const skillsContent: Record<Locale, SkillsContent> = {
         ],
       },
     ],
-    closing:
-      "The value comes from connecting business, digital marketing and technology.",
+    closing: {
+      lead: "The value comes from connecting",
+      emphasis: "business, digital marketing and technology.",
+    },
   },
 
   fr: {
@@ -92,7 +94,9 @@ export const skillsContent: Record<Locale, SkillsContent> = {
         ],
       },
     ],
-    closing:
-      "La valeur vient de la connexion entre business, marketing digital et technologie.",
+    closing: {
+      lead: "La valeur vient de la connexion entre",
+      emphasis: "business, marketing digital et technologie.",
+    },
   },
 };

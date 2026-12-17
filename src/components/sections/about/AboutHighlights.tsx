@@ -8,7 +8,7 @@ export default function AboutHighlights({
   highlights,
 }: AboutHighlightsProps) {
   return (
-    <div className="grid grid-cols-2 gap-3 lg:col-start-2 lg:row-start-1 lg:row-span-2 lg:self-center">
+    <div className="grid grid-cols-2 gap-3 lg:self-start">
       {highlights.map((highlight) => (
         <div
           key={highlight.label}

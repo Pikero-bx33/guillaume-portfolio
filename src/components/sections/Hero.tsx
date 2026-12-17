@@ -6,19 +6,16 @@ import type { HeroContent } from "@/data/home/hero";
 import type { Locale } from "@/types/locale";
 
 export default function Hero({ content, locale }: { content: HeroContent; locale: Locale }) {
-  const title = content.title.replace(/\.$/, "");
-  const titleBreak = title.lastIndexOf(locale === "fr" ? " au " : " code");
-  const firstLine = titleBreak < 0 ? "" : title.slice(0, titleBreak);
-  const accent = title.slice(titleBreak + 1);
+  const [firstLine, accent] = content.title;
 
   return (
     <section id="home-hero" className="v2-dark overflow-hidden">
-      <div className="v2-container grid items-center gap-3 py-12 md:grid-cols-[1.05fr_0.95fr] md:gap-8 md:py-18">
-        <div className="min-w-0">
+      <div className="v2-container grid items-center gap-3 py-12 md:grid-cols-[1.3fr_0.7fr] md:gap-6 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10 md:py-18">
+        <div className="v2-hero-copy min-w-0">
           <p className="v2-eyebrow">{content.eyebrow}</p>
-          <h1 className="mt-5 text-[clamp(3.1rem,7.3vw,7.5rem)] font-black leading-[0.94] tracking-[-0.075em]">
-            {firstLine && <>{firstLine}<br /> </>}
-            <span className="text-aqua">{accent}</span><span className="text-lavender">.</span>
+          <h1 className="v2-hero-title mt-5 font-black leading-[0.94] tracking-[-0.075em]">
+            <span className="block">{firstLine}</span>{" "}
+            <span className="block text-aqua">{accent}<span className="v2-hero-period text-paper">.</span></span>
           </h1>
           <p className="mt-6 max-w-xl text-base leading-7 text-night-muted md:text-lg">
             {content.description}
@@ -40,7 +37,7 @@ export default function Hero({ content, locale }: { content: HeroContent; locale
           alt={locale === "fr" ? "Portrait de Guillaume Legros" : "Portrait of Guillaume Legros"}
           width={1200}
           height={1200}
-          sizes="(max-width: 767px) 360px, 45vw"
+          sizes="(max-width: 767px) 360px, (max-width: 1023px) 33vw, 45vw"
           preload
           className="mx-auto -mb-9 block h-auto w-full max-w-[360px] object-contain md:mb-0 md:max-w-[590px]"
         />

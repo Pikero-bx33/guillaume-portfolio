@@ -22,8 +22,9 @@ export default function Skills({ content }: SkillsProps) {
 
         <SkillsGrid groups={content.groups} />
 
-        <p className="mt-10 max-w-4xl text-pretty text-2xl font-extrabold leading-tight tracking-tight text-ocean sm:text-4xl">
-          {content.closing}
+        <p className="v2-skill-statement mt-8 text-deep-blue">
+          {content.closing.lead}{" "}
+          <strong className="font-bold text-ocean">{content.closing.emphasis}</strong>
         </p>
       </div>
     </section>

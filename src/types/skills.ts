@@ -8,5 +8,5 @@ export type SkillsContent = {
   title: string;
   description: string;
   groups: SkillGroup[];
-  closing: string;
+  closing: { lead: string; emphasis: string };
 };

@@ -6,7 +6,7 @@ export default function AboutStory({
   paragraphs,
 }: AboutStoryProps) {
   return (
-    <div className="max-w-3xl space-y-5 lg:col-start-1">
+    <div className="max-w-3xl space-y-5">
       {paragraphs.map((paragraph) => (
         <p
           key={paragraph}

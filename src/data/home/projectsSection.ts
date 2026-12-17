@@ -49,7 +49,7 @@ export const projectsContent: Record<Locale, ProjectsSectionContent> = {
         description:
           "Responsive 3D model marketplace showcase built with Next.js App Router and TypeScript.",
         stack: ["Next.js", "TypeScript", "Tailwind CSS"],
-        status: "featured",
+        status: "learning",
         hasCaseStudy: true,
       },
 
@@ -184,7 +184,7 @@ export const projectsContent: Record<Locale, ProjectsSectionContent> = {
         description:
           "Vitrine responsive d'une marketplace de modèles 3D développée avec Next.js App Router et TypeScript.",
         stack: ["Next.js", "TypeScript", "Tailwind CSS"],
-        status: "featured",
+        status: "learning",
         hasCaseStudy: true,
       },
 

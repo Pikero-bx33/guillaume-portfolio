@@ -49,8 +49,6 @@ section[id] { scroll-margin-top: 4.25rem; }
   margin-inline: auto;
 }
 
-.v2-header { background: var(--color-paper); }
-
 .v2-eyebrow {
   color: #ccd9fb;
   font-size: .78rem;
@@ -198,4 +196,182 @@ section[id] { scroll-margin-top: 4.25rem; }
 .v2-burger {
   background: var(--color-aqua);
   border: 1px solid #b5d93f;
+}
+
+.v2-header {
+  background: color-mix(in srgb, var(--color-paper) 90%, transparent);
+  backdrop-filter: blur(12px);
+}
+
+@media (hover: hover) {
+  .v2-nav-contact:hover { border-color: transparent; }
+}
+
+@media (48rem <= width < 64rem) {
+  .v2-header .v2-nav-link, .v2-header .v2-nav-contact {
+    padding-inline: .5rem;
+    font-size: .79rem;
+  }
+}
+
+.v2-hero-copy { container-type: inline-size; }
+
+.v2-hero-title {
+  font-size: clamp(2.625rem, 17.5cqi, 7.5rem);
+}
+
+.v2-hero-period {
+  margin-inline-start: .075em;
+}
+
+.v2-wide-title { max-width: none; }
+
+@media (min-width: 48rem) {
+  .v2-wide-title {
+    font-size: clamp(2.125rem, 4.15vw, 4.2rem);
+    text-wrap: initial;
+  }
+
+  .v2-about-title {
+    font-size: clamp(1.75rem, 3.55vw, 3.125rem);
+  }
+}
+
+.v2-skill-statement {
+  font-size: clamp(1.5625rem, 3.2vw, 2.375rem);
+  font-weight: 650;
+  letter-spacing: -.036em;
+  line-height: 1.15;
+}
+
+.v2-project-card {
+  border-color: var(--project-border, var(--color-line));
+  background: var(--project-surface, var(--color-surface));
+}
+
+.v2-project-cover {
+  position: relative;
+  height: clamp(9.75rem, 18vw, 15.8rem);
+  isolation: isolate;
+  overflow: hidden;
+  border-bottom: 1px solid var(--project-border, var(--color-line));
+  background: repeating-linear-gradient(45deg, #ffffff24 0 1px, transparent 1px 14px),
+    var(--project-cover, #b9c9ff);
+}
+
+.v2-project-featured [data-project="mynews"] { --project-cover: #d7f870; }
+.v2-project-featured [data-project="ecoprofs"] { --project-cover: #bee6d4; }
+.v2-project-featured [data-project="portfolio"] { --project-cover: #b8c2fa; }
+
+.v2-project-shot {
+  position: absolute;
+  overflow: hidden;
+  border: 2px solid #344463;
+  border-radius: .55rem;
+  box-shadow: 0 8px 35px #0e1c4c57;
+}
+
+.v2-project-shot-main {
+  width: 77%;
+  aspect-ratio: 16 / 10;
+  top: 15%;
+  left: 10%;
+  transform: rotate(-4deg);
+}
+
+.v2-project-shot-secondary {
+  width: 22%;
+  aspect-ratio: 1 / 2;
+  top: 23%;
+  right: 7%;
+  transform: rotate(8deg);
+}
+
+[data-project="mynews"] .v2-project-shot-main {
+  width: 76%;
+  aspect-ratio: 1179 / 2556;
+  left: 12%;
+  transform: rotate(-3deg);
+}
+
+[data-project="mynews"] .v2-project-shot-secondary {
+  width: 16%;
+  aspect-ratio: 1;
+  top: 44%;
+  right: 9%;
+  border-color: white;
+  transform: rotate(11deg);
+}
+
+[data-project="ecoprofs"] .v2-project-shot-main,
+[data-project="ecoprofs"] .v2-project-shot-secondary {
+  width: 28%;
+  aspect-ratio: 812 / 1762;
+  border-radius: .75rem;
+}
+
+[data-project="ecoprofs"] .v2-project-shot-main { top: 7%; left: 23%; transform: rotate(-10deg); }
+[data-project="ecoprofs"] .v2-project-shot-secondary { top: 16%; right: 23%; }
+[data-project="portfolio"] .v2-project-shot-main { width: 74%; left: 13%; }
+
+.v2-project-learning .v2-project-cover {
+  height: 9.125rem;
+  background: linear-gradient(145deg, #ffffff36, transparent),
+    repeating-linear-gradient(45deg, #ffffff40 0 1px, transparent 1px 14px),
+    var(--project-border);
+}
+
+.v2-project-learning .v2-project-shot-main {
+  width: 83%;
+  top: 12%;
+  left: 10%;
+  border-width: 1px;
+}
+
+.v2-carousel-button {
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  border: 1px solid var(--color-line);
+  border-radius: .75rem;
+  background: var(--color-paper);
+  color: var(--color-ocean);
+  font-size: 1.2rem;
+  transition: background-color .2s ease;
+}
+
+.v2-carousel-button:not(:disabled):hover { background: var(--color-lavender); }
+.v2-carousel-button:disabled { opacity: .42; }
+
+.v2-learning-track {
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: .25rem;
+  scrollbar-color: var(--color-line) transparent;
+  scrollbar-width: thin;
+}
+
+.v2-learning-track:focus-visible {
+  outline: 2px solid var(--color-ocean);
+  outline-offset: 3px;
+}
+
+.v2-learning-track > li {
+  --project-surface: #eaf0fe;
+  --project-border: #c8d6ed;
+}
+
+.v2-learning-track > li:nth-child(4n+2) {
+  --project-surface: #e6f0df;
+  --project-border: #ceddc8;
+}
+
+.v2-learning-track > li:nth-child(4n+3) {
+  --project-surface: #e0efed;
+  --project-border: #c8dddd;
+}
+
+.v2-learning-track > li:nth-child(4n+4) {
+  --project-surface: #eceafa;
+  --project-border: #d8d1ec;
 }

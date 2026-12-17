@@ -86,12 +86,12 @@ export default function Header({
           </span>
         </Link>
 
-        <nav aria-label={isFrench ? "Navigation principale" : "Main navigation"} className="hidden min-[1000px]:block">
-          <ul className="flex items-center gap-1 xl:gap-3">{renderNavigation()}</ul>
+        <nav aria-label={isFrench ? "Navigation principale" : "Main navigation"} className="hidden md:block">
+          <ul className="flex items-center gap-0.5 lg:gap-1 xl:gap-3">{renderNavigation()}</ul>
         </nav>
 
         <div className="flex shrink-0 items-center gap-2">
-          <div className="flex rounded-xl border border-line p-0.5">
+          <div className="flex rounded-full border border-ocean bg-surface p-1">
             {(["fr", "en"] as const).map((lang) => (
               <Link
                 key={lang}
@@ -107,7 +107,7 @@ export default function Header({
                   sessionStorage.setItem("locale-switch-scroll", String(window.scrollY));
                 }}
                 scroll={false}
-                className={`rounded-lg px-2 py-2 text-xs font-bold uppercase ${lang === locale ? "bg-deep-blue text-white" : "hover:bg-lavender"}`}
+                className={`rounded-full px-2 py-1.5 text-[11px] font-semibold uppercase lg:px-3 ${lang === locale ? "bg-ocean text-white shadow-sm" : "text-deep-blue hover:bg-lavender"}`}
               >
                 {lang}
               </Link>
@@ -122,7 +122,7 @@ export default function Header({
               : (isMenuOpen ? "Close menu" : "Open menu")}
             aria-expanded={isMenuOpen}
             aria-controls="mobile-navigation"
-            className="v2-button v2-burger size-11 p-0! text-xl! min-[1000px]:hidden!"
+            className="v2-button v2-burger size-11 p-0! text-xl! md:hidden!"
           >
             <span aria-hidden="true">{isMenuOpen ? "×" : "☰"}</span>
           </button>
@@ -133,7 +133,7 @@ export default function Header({
         id="mobile-navigation"
         aria-label={isFrench ? "Navigation mobile" : "Mobile navigation"}
         hidden={!isMenuOpen}
-        className="v2-mobile-nav absolute inset-x-0 top-full max-h-[calc(100dvh-4.25rem)] overflow-auto bg-deep-blue py-4 text-white shadow-xl min-[1000px]:hidden"
+        className="v2-mobile-nav absolute inset-x-0 top-full max-h-[calc(100dvh-4.25rem)] overflow-auto bg-deep-blue py-4 text-white shadow-xl md:hidden"
       >
         <ul className="v2-container grid gap-1">{renderNavigation(true)}</ul>
       </nav>
