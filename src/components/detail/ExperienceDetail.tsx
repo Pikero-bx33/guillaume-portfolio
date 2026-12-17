@@ -1,4 +1,6 @@
-import ExperienceSkills from "@/components/experience/ExperienceSkills";
+import Image from "next/image";
+
+import ExperienceSkills from "./ExperienceSkills";
 import { experienceUi } from "@/data/experiences/ui";
 import type { ExperienceDetails } from "@/types/experienceDetails";
 import type { Locale } from "@/types/locale";
@@ -36,7 +38,7 @@ const copy = {
   },
 };
 
-export default function CdiscountDetail({
+export default function ExperienceDetail({
   experience,
   locale,
 }: {
@@ -45,7 +47,17 @@ export default function CdiscountDetail({
 }) {
   const ui = experienceUi[locale];
   const text = copy[locale];
-  const prominent = text.prominentSkills.filter((skill) => experience.skills.includes(skill));
+  const isCdiscount = experience.slug === "cdiscount-pro";
+  const isTraining = experience.category === "training";
+  const prominent = isCdiscount ? text.prominentSkills.filter((skill) => experience.skills.includes(skill)) : [];
+  const introduction = isCdiscount ? text.introduction : (
+    locale === "fr"
+      ? `${isTraining ? "Ma formation chez" : "Mon expérience chez"} ${experience.company}`
+      : `${isTraining ? "My training at" : "My experience at"} ${experience.company}`
+  );
+  const summaryTitle = isTraining
+    ? (locale === "fr" ? "Pratique et réalisations" : "Practical work and achievements")
+    : text.summaryTitle;
   const skills = [...prominent, ...experience.skills.filter((skill) => !prominent.includes(skill))];
 
   return (
@@ -53,8 +65,13 @@ export default function CdiscountDetail({
       <DetailBand className={styles.hero} tone="dark">
         <div className={`${styles.heroColumns} ${styles.experienceHero}`}>
           <div className={styles.heroCopy}>
-            <p className={styles.eyebrow}>{ui.experience}</p>
-            <h1 className={styles.heroTitle}>{experience.company}</h1>
+            <p className={styles.eyebrow}>{isTraining ? ui.training : ui.experience}</p>
+            <div className={styles.projectTitle}>
+              {!isCdiscount && experience.logo && (
+                <Image src={experience.logo} alt="" width={100} height={100} />
+              )}
+              <h1 className={styles.heroTitle}>{experience.company}</h1>
+            </div>
             <p className={styles.heroRole}>{experience.title}</p>
             <p className={styles.heroSubtitle}>{experience.subtitle}</p>
           </div>
@@ -65,23 +82,19 @@ export default function CdiscountDetail({
       </DetailBand>
 
       <DetailBand>
-        <DetailHeading eyebrow={ui.overview} title={text.introduction} />
+        <DetailHeading eyebrow={ui.overview} title={introduction} />
         <div className={styles.experienceIntro}><DetailCopy entries={experience.overview} /></div>
       </DetailBand>
 
-      <DetailBand className={styles.skillsBand} tone="pale">
-        <ExperienceSkills
-          title={text.skills}
-          skills={skills}
-          moreLabel={text.more}
-          lessLabel={text.less}
-          presentation="detail"
-        />
-      </DetailBand>
+      {skills.length > 0 && (
+        <DetailBand className={styles.skillsBand} tone="pale">
+          <ExperienceSkills title={text.skills} skills={skills} moreLabel={text.more} lessLabel={text.less} />
+        </DetailBand>
+      )}
 
       {!!experience.careerSteps?.length && (
         <DetailBand tone="dark">
-          <DetailHeading eyebrow={ui.careerPath} title={text.timeline} />
+          <DetailHeading eyebrow={ui.careerPath} title={isCdiscount ? text.timeline : experience.title} />
           <ol className={styles.timeline}>
             {experience.careerSteps.map((step) => (
               <li key={step.period}>
@@ -98,9 +111,9 @@ export default function CdiscountDetail({
       )}
 
       <DetailBand tone="pale">
-        <DetailHeading eyebrow={text.summary} title={text.summaryTitle} />
-        <div className={styles.columns}>
-          <DetailCard title={ui.responsibilities} entries={experience.responsibilities} bullets />
+        <DetailHeading eyebrow={text.summary} title={summaryTitle} />
+        <div className={experience.achievements?.length ? styles.columns : styles.cardStack}>
+          <DetailCard title={isTraining ? (locale === "fr" ? "Mise en pratique" : "Hands-on work") : ui.responsibilities} entries={experience.responsibilities} bullets />
           {!!experience.achievements?.length && (
             <DetailCard title={ui.achievements} entries={experience.achievements} tone="green" bullets />
           )}

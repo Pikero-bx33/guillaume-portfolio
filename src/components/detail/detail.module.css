@@ -420,3 +420,60 @@
   .timelineDate { position: absolute; top: 1.4375rem; left: 0; font-size: 1.25rem; }
   .timelineCard h3 { font-size: 1.625rem; }
 }
+
+.projectTitle {
+  display: flex;
+  align-items: center;
+  gap: clamp(.625rem, 2vw, 1rem);
+}
+
+.projectTitle h1 { min-width: 0; }
+
+.projectTitle > img {
+  width: clamp(2.4rem, 5vw, 4rem);
+  height: clamp(2.4rem, 5vw, 4rem);
+  flex: none;
+  padding: .25rem;
+  border-radius: .625rem;
+  background: var(--color-paper);
+  object-fit: contain;
+}
+
+.productShowcase {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .75rem;
+  padding: 1.25rem;
+}
+
+.primaryShot,
+.secondaryShot {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+}
+
+.primaryShot img,
+.secondaryShot img {
+  object-fit: contain;
+  filter: drop-shadow(0 .5rem .65rem #121a4830);
+}
+
+.productShowcase[data-pair="true"] .primaryShot { flex: 1 1 auto; }
+
+.secondaryShot {
+  width: 26%;
+  height: 74%;
+  align-self: end;
+}
+
+.productShowcase[data-portrait="true"] .primaryShot { width: 45%; flex: 0 1 45%; }
+.productShowcase[data-portrait="true"] .secondaryShot { width: 40%; height: 87%; align-self: center; }
+
+.actionLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .625rem;
+}

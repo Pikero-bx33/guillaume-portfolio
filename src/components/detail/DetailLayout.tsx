@@ -60,14 +60,14 @@ export function DetailCard({
   tone = "white",
   bullets = false,
 }: {
-  title: string;
+  title?: string;
   entries: string[];
   tone?: CardTone;
   bullets?: boolean;
 }) {
   return (
     <article className={`${styles.card} ${styles[tone]}`}>
-      <h3>{title}</h3>
+      {title && <h3>{title}</h3>}
       <DetailCopy entries={entries} bullets={bullets} />
     </article>
   );
