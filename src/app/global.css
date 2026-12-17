@@ -102,6 +102,25 @@ section[id] { scroll-margin-top: 4.25rem; }
   color: #fff;
 }
 
+.v2-menu-backdrop {
+  pointer-events: none;
+  opacity: 0;
+  background: #0b152826;
+  backdrop-filter: blur(4px);
+  transition: opacity .2s ease;
+}
+
+.v2-menu-backdrop[data-open="true"] {
+  pointer-events: auto;
+  opacity: 1;
+}
+
+.v2-mobile-nav-list > li + li {
+  margin-top: .25rem;
+  padding-top: .25rem;
+  border-top: 1px solid #2b415e;
+}
+
 .v2-mobile-nav-link {
   display: flex;
   min-height: 3.5rem;
