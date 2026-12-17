@@ -124,7 +124,7 @@ export const projectsContent: Record<Locale, ProjectsSectionContent> = {
         hasCaseStudy: true,
       },
 
-      {
+      /* {
         slug: "ai-sales-assistant-agent",
         year: 2026,
         title: "AI Sales Assistant Agent",
@@ -133,7 +133,7 @@ export const projectsContent: Record<Locale, ProjectsSectionContent> = {
         stack: ["Next.js", "TypeScript", "OpenAI", "AI Agents"],
         status: "coming-soon",
         hasCaseStudy: false,
-      },
+      }, */
     ],
   },
 
@@ -237,17 +237,6 @@ export const projectsContent: Record<Locale, ProjectsSectionContent> = {
         hasCaseStudy: true,
       },
 
-      /* {
-        slug: "todo-ai",
-        year: 2026,
-        title: "Todo AI",
-        description:
-          "Projet mobile de gestion de tâches explorant React Native et des fonctionnalités assistées par IA.",
-        stack: ["React Native", "Expo"],
-        status: "learning",
-        hasCaseStudy: false,
-      }, */
-
       {
         slug: "curio-lab",
         year: 2026,
@@ -270,7 +259,7 @@ export const projectsContent: Record<Locale, ProjectsSectionContent> = {
         hasCaseStudy: true,
       },
 
-      {
+      /* {
         slug: "ai-sales-assistant-agent",
         year: 2026,
         title: "AI Sales Assistant Agent",
@@ -279,7 +268,7 @@ export const projectsContent: Record<Locale, ProjectsSectionContent> = {
         stack: ["Next.js", "TypeScript", "OpenAI", "AI Agents"],
         status: "coming-soon",
         hasCaseStudy: false,
-      },
+      }, */
     ],
   },
 };

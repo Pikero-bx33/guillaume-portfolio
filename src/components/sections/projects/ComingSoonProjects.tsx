@@ -11,6 +11,8 @@ export default function ComingSoonProjects({
   title,
   inProgressLabel,
 }: ComingSoonProjectsProps) {
+  if (projects.length === 0) return null;
+
   return (
     <div className="mt-12">
       <h3 className="text-2xl font-bold text-deep-blue">
