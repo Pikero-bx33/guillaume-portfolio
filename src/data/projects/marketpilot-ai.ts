@@ -154,7 +154,7 @@ export const marketPilotAiProject: Record<Locale, ProjectDetails> = {
       },
       {
         src: screenshots.mobile,
-        alt: "Menu burge mobile ouvert au-dessus du formulaire de recherche de marchands.",
+        alt: "Menu burger mobile ouvert au-dessus du formulaire de recherche de marchands.",
         caption: "Lancez une recherche et accédez à vos rapports depuis votre téléphone.",
         aspect: "portrait",
       },
