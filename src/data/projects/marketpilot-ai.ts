@@ -27,7 +27,7 @@ export const marketPilotAiProject: Record<Locale, ProjectDetails> = {
       "An AI-assisted B2B sales prospecting app for finding target markets and qualifying merchants for a dropshipping offer.",
     role: "Solo developer",
     duration: "2026",
-    status: "Deployed alpha",
+    status: "Deployed",
     overview: [
       "MarketPilot AI brings market signals, marketplace listings and company records into one workflow. Sales teams can trace a recommendation back to its sources and see what they still need to confirm in a discovery call.",
     ],
@@ -80,6 +80,7 @@ export const marketPilotAiProject: Record<Locale, ProjectDetails> = {
         src: screenshots.mobile,
         alt: "Expanded mobile menu above the merchant research form.",
         caption: "Start a search and access your reports on your phone.",
+        aspect: "portrait",
       },
       {
         src: screenshots.report,
@@ -90,12 +91,10 @@ export const marketPilotAiProject: Record<Locale, ProjectDetails> = {
         src: screenshots.saved,
         alt: "List of saved reports for Cdiscount and Tefal.",
         caption: "Reopen a saved report to pick up where you left off.",
-        aspect: "portrait",
       },
     ]),
     liveUrl,
     demoLabel: "Try the demo",
-    demoNote: "An account is required to try the app.",
   },
   fr: {
     slug,
@@ -104,7 +103,7 @@ export const marketPilotAiProject: Record<Locale, ProjectDetails> = {
       "Une application de prospection B2B assistée par IA pour identifier des marchés cibles et qualifier des marchands pour une offre de dropshipping.",
     role: "Développeur solo",
     duration: "2026",
-    status: "Version alpha déployée",
+    status: "Déployée",
     overview: [
       "MarketPilot AI rassemble les données de marché, les offres publiées sur les marketplaces et les registres d’entreprises. Les équipes commerciales peuvent remonter aux sources d’une recommandation et repérer les points à valider lors d’un premier échange.",
     ],
@@ -157,6 +156,7 @@ export const marketPilotAiProject: Record<Locale, ProjectDetails> = {
         src: screenshots.mobile,
         alt: "Menu burge mobile ouvert au-dessus du formulaire de recherche de marchands.",
         caption: "Lancez une recherche et accédez à vos rapports depuis votre téléphone.",
+        aspect: "portrait",
       },
       {
         src: screenshots.report,
@@ -167,11 +167,9 @@ export const marketPilotAiProject: Record<Locale, ProjectDetails> = {
         src: screenshots.saved,
         alt: "Liste des rapports enregistrés pour Cdiscount et Tefal.",
         caption: "Retrouvez vos analyses pour reprendre la qualification d’un prospect.",
-        aspect: "portrait",
       },
     ]),
     liveUrl,
     demoLabel: "Découvrir la démo",
-    demoNote: "Un compte est nécessaire pour essayer l’application.",
   },
 };

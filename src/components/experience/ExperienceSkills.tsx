@@ -1,28 +1,50 @@
+"use client";
+
+import { useId, useState } from "react";
+
 type ExperienceSkillsProps = {
   title: string;
   skills: string[];
+  moreLabel: string;
+  lessLabel: string;
 };
+
+const visibleOnMobile = 5;
 
 export default function ExperienceSkills({
   title,
   skills,
+  moreLabel,
+  lessLabel,
 }: ExperienceSkillsProps) {
-  return (
-    <section className="border-t border-sand py-12">
-      <h2 className="text-2xl font-bold text-deep-blue">
-        {title}
-      </h2>
+  const [expanded, setExpanded] = useState(false);
+  const skillsId = useId();
 
-      <div className="mt-6 flex flex-wrap gap-3">
-        {skills.map((skill) => (
-          <span
+  return (
+    <section className="v2-panel">
+      <h2 className="text-2xl font-bold">{title}</h2>
+
+      <ul id={skillsId} className="mt-5 flex flex-wrap gap-2">
+        {skills.map((skill, index) => (
+          <li
             key={skill}
-            className="rounded-full bg-ocean px-4 py-2 text-sm font-medium text-white"
+            className={`rounded-full bg-lavender px-3 py-2 text-sm font-semibold text-deep-blue ${index >= visibleOnMobile && !expanded ? "hidden sm:block" : ""}`}
           >
             {skill}
-          </span>
+          </li>
         ))}
-      </div>
+      </ul>
+      {skills.length > visibleOnMobile && (
+        <button
+          type="button"
+          className="v2-button v2-button-outline mt-4 sm:hidden!"
+          aria-controls={skillsId}
+          aria-expanded={expanded}
+          onClick={() => setExpanded(!expanded)}
+        >
+          {expanded ? lessLabel : moreLabel}
+        </button>
+      )}
     </section>
   );
 }

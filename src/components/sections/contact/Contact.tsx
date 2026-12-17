@@ -10,14 +10,14 @@ export default function Contact({
   content,
 }: ContactProps) {
   return (
-    <section id="contact" className="px-6 py-16">
-      <div className="mx-auto max-w-7xl">
-        <div className="rounded-3xl bg-deep-blue px-6 py-12 sm:px-10">
+    <section id="contact" className="v2-dark py-16 md:py-22">
+      <div className="v2-container">
+        <div className="max-w-3xl">
           <p className="text-sm font-semibold uppercase tracking-[0.2em] text-aqua">
             {content.eyebrow}
           </p>
 
-          <h2 className="mt-3 max-w-2xl text-3xl font-bold tracking-tight text-white sm:text-4xl">
+          <h2 className="mt-3 max-w-2xl v2-section-title">
             {content.title}
           </h2>
 

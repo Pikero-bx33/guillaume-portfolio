@@ -1,6 +1,6 @@
 import type { Locale } from "@/types/locale";
 import type { Project } from "@/types/project";
-import LearningProjectCard from "./LearningProjectCard";
+import ProjectCard from "./ProjectCard";
 
 type LearningProjectsProps = {
   projects: Project[];
@@ -21,7 +21,7 @@ export default function LearningProjects({
 
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         {projects.map((project) => (
-          <LearningProjectCard
+          <ProjectCard
             key={project.slug}
             project={project}
             locale={locale}

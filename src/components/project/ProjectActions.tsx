@@ -1,5 +1,7 @@
 import Link from "next/link";
 
+import Arrow from "@/components/ui/Arrow";
+
 type GithubLink = {
   label: string;
   url: string;
@@ -10,7 +12,7 @@ type ProjectActionsProps = {
   githubLabel: string;
   demoLabel: string;
   demoNote?: string;
-  backHref: string;
+  backHref?: string;
   githubUrl?: string;
   githubUrls?: GithubLink[];
   liveUrl?: string;
@@ -27,23 +29,20 @@ export default function ProjectActions({
   liveUrl,
 }: ProjectActionsProps) {
   return (
-    <section className="border-t border-sand py-12">
+    <section className="v2-dark rounded-3xl p-6 sm:p-8">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <Link
-          href={backHref}
-          className="font-semibold text-deep-blue transition-colors hover:text-ocean"
-        >
-          ← {backLabel}
-        </Link>
+        {backHref && (
+          <Link href={backHref} className="v2-button v2-button-light">← {backLabel}</Link>
+        )}
 
-        <div className="flex flex-col gap-3 sm:flex-row">
+        <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
           {/* Single GitHub repository */}
           {githubUrl && (
             <a
               href={githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center rounded-full border border-ocean px-5 py-3 text-sm font-semibold text-ocean transition-colors hover:bg-ocean hover:text-white"
+              className="v2-button v2-button-light"
             >
               {githubLabel}
             </a>
@@ -56,7 +55,7 @@ export default function ProjectActions({
               href={github.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center rounded-full border border-ocean px-5 py-3 text-sm font-semibold text-ocean transition-colors hover:bg-ocean hover:text-white"
+              className="v2-button v2-button-light"
             >
               {github.label}
             </a>
@@ -70,12 +69,12 @@ export default function ProjectActions({
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-describedby={demoNote ? "project-demo-note" : undefined}
-                className="inline-flex items-center justify-center rounded-full bg-ocean px-5 py-3 text-sm font-semibold text-white transition-opacity hover:opacity-90"
+                className="v2-button v2-button-acid"
               >
-                {demoLabel}
+                {demoLabel}<Arrow />
               </a>
               {demoNote && (
-                <p id="project-demo-note" className="text-sm text-muted">
+                <p id="project-demo-note" className="text-sm text-night-muted">
                   {demoNote}
                 </p>
               )}

@@ -16,7 +16,7 @@ export default function ProjectGallery({
   }
 
   return (
-    <section className="border-t border-sand py-12">
+    <section className="v2-panel">
       <h2 className="text-2xl font-bold text-deep-blue">
         {title}
       </h2>

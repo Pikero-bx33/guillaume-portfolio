@@ -1,65 +1,51 @@
 import Image from "next/image";
 
+import type { ExperienceDetails } from "@/types/experienceDetails";
+
 type ExperienceHeroProps = {
   label: string;
-  company: string;
-  title: string;
-  subtitle: string;
-  period: string;
-  location: string;
-  logo: string;
-  logoAlt: string;
+  periodLabel: string;
+  locationLabel: string;
+  experience: ExperienceDetails;
 };
 
 export default function ExperienceHero({
   label,
-  company,
-  title,
-  subtitle,
-  period,
-  location,
-  logo,
-  logoAlt
+  periodLabel,
+  locationLabel,
+  experience,
 }: ExperienceHeroProps) {
   return (
-    <section className="pb-12 pt-4">
-      <div className="mb-6 flex items-center gap-4">
-        <div className="relative h-14 w-14 shrink-0">
-          <Image
-            src={logo}
-            alt={logoAlt}
-            fill
-            className="object-contain"
-          />
+    <section className="v2-dark">
+      <div className="v2-container grid items-center gap-8 py-12 md:grid-cols-[1.3fr_auto] md:gap-10 md:py-18">
+        <div className="min-w-0">
+          <p className="v2-eyebrow">{label}</p>
+          <div className="mt-4 flex items-center gap-3">
+            <Image
+              src={experience.logo}
+              alt=""
+              width={56}
+              height={56}
+              className="size-12 shrink-0 rounded-lg bg-paper object-contain p-1 sm:size-14"
+            />
+            <h1 className="min-w-0 break-words text-[clamp(2.5rem,5.5vw,5rem)] font-black leading-[0.98] tracking-[-0.06em]">
+              {experience.company}
+            </h1>
+          </div>
+          <p className="mt-5 text-lg font-bold text-white">{experience.title}</p>
+          <p className="mt-3 max-w-3xl text-lg leading-8 text-night-muted">{experience.subtitle}</p>
         </div>
 
-        <div>
-          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-ocean">
-            {label}
-          </p>
-
-          <h1 className="mt-2 text-4xl font-bold tracking-tight text-deep-blue sm:text-5xl lg:text-6xl">
-            {company}
-          </h1>
-        </div>
-      </div>
-
-      <p className="mt-3 text-xl font-semibold text-foreground">
-        {title}
-      </p>
-
-      <p className="mt-5 max-w-3xl text-lg leading-8 text-muted lg:max-w-none">
-        {subtitle}
-      </p>
-
-      <div className="mt-6 flex flex-wrap gap-3 text-sm font-medium text-muted">
-        <span className="rounded-full bg-surface px-4 py-2">
-          {period}
-        </span>
-
-        <span className="rounded-full bg-surface px-4 py-2">
-          {location}
-        </span>
+        <dl className="grid w-fit max-w-full grid-cols-2 gap-3 md:min-w-64">
+          <div className="v2-meta-tile">
+            <dt>{periodLabel}</dt>
+            <dd>{experience.period}</dd>
+          </div>
+          <div className="v2-meta-tile">
+            <dt>{locationLabel}</dt>
+            <dd>{experience.location}</dd>
+          </div>
+        </dl>
       </div>
     </section>
   );

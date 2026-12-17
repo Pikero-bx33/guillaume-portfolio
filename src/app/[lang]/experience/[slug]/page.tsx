@@ -95,6 +95,10 @@ export default async function ExperiencePage({
 
   const alternateLocale = locale === "en" ? "fr" : "en";
 
+  const overviewTitle = slug === "cdiscount-pro"
+    ? (locale === "fr" ? "Les bases de mon parcours B2B" : "The foundations of my B2B career")
+    : labels.overview;
+
   return (
     <>
       <ScrollToTop trigger={slug} />
@@ -106,62 +110,44 @@ export default async function ExperiencePage({
         alternateLocaleHref={`/${alternateLocale}/experience/${slug}`}
       />
 
-      <main id="top" className="mx-auto max-w-5xl px-6 py-12">
+      <main>
         <ExperienceHero
-          label={
-            experience.category === "training"
-              ? labels.training
-              : labels.experience
-          }
-          company={experience.company}
-          title={experience.title}
-          subtitle={experience.subtitle}
-          period={experience.period}
-          location={experience.location}
-          logo={experience.logo}
-          logoAlt={experience.logoAlt}
+          label={experience.category === "training" ? labels.training : labels.experience}
+          periodLabel={locale === "fr" ? "Période" : "Period"}
+          locationLabel={locale === "fr" ? "Lieu" : "Location"}
+          experience={experience}
         />
 
-        <ExperienceOverview
-          title={labels.overview}
-          overview={experience.overview}
-        />
-
-        {experience.careerSteps && (
-          <ExperienceCareerPath
-            title={labels.careerPath}
-            steps={experience.careerSteps}
+        <div className="v2-container grid items-start gap-5 py-12 lg:grid-cols-[1.3fr_0.7fr]">
+          <ExperienceOverview title={overviewTitle} overview={experience.overview} />
+          <ExperienceSkills
+            title={labels.skills}
+            skills={experience.skills}
+            moreLabel={locale === "fr" ? "Voir plus" : "Show more"}
+            lessLabel={locale === "fr" ? "Voir moins" : "Show less"}
           />
+        </div>
+
+        {!!experience.careerSteps?.length && (
+          <ExperienceCareerPath title={labels.careerPath} steps={experience.careerSteps} />
         )}
 
-        <ExperienceResponsibilities
-          title={labels.responsibilities}
-          responsibilities={experience.responsibilities}
-        />
+        <div className="v2-container grid gap-5 py-12">
+          <div className={`grid gap-5 ${experience.achievements?.length ? "lg:grid-cols-2" : ""}`}>
+            <ExperienceResponsibilities title={labels.responsibilities} responsibilities={experience.responsibilities} />
+            {!!experience.achievements?.length && (
+              <ExperienceAchievements title={labels.achievements} achievements={experience.achievements} />
+            )}
+          </div>
 
-        {experience.achievements && (
-          <ExperienceAchievements
-            title={labels.achievements}
-            achievements={experience.achievements}
-          />
-        )}
+          {!!experience.lessons?.length && (
+            <ExperienceLessons title={labels.lessons} lessons={experience.lessons} />
+          )}
 
-        <ExperienceSkills
-          title={labels.skills}
-          skills={experience.skills}
-        />
-
-        {experience.lessons && (
-          <ExperienceLessons
-            title={labels.lessons}
-            lessons={experience.lessons}
-          />
-        )}
-
-        <ExperienceActions
-          backLabel={labels.back}
-          backHref={`/${locale}#experience`}
-        />
+          {slug !== "cdiscount-pro" && (
+            <ExperienceActions backLabel={labels.back} backHref={`/${locale}#experience`} />
+          )}
+        </div>
       </main>
 
       <Footer

@@ -15,12 +15,10 @@ import type { Locale } from "@/types/locale";
 import ProjectHero from "@/components/project/ProjectHero";
 import ProjectOverview from "@/components/project/ProjectOverview";
 import ProjectObjectives from "@/components/project/ProjectObjectives";
-import ProjectTechStack from "@/components/project/ProjectTechStack";
 import ProjectArchitecture from "@/components/project/ProjectArchitecture";
 import ProjectChallenges from "@/components/project/ProjectChallenges";
 import ProjectLessons from "@/components/project/ProjectLessons";
 import ProjectNextSteps from "@/components/project/ProjectNextSteps";
-import ProjectMeta from "@/components/project/ProjectMeta";
 import ProjectKeyFeatures from "@/components/project/ProjectKeyFeatures";
 import ProjectActions from "@/components/project/ProjectActions";
 import ProjectGallery from "@/components/project/ProjectGallery";
@@ -104,6 +102,8 @@ export default async function ProjectPage({
     notFound();
   }
 
+  const isMarketPilot = slug === "marketpilot-ai";
+
   return (
     <>
       <Header
@@ -112,83 +112,54 @@ export default async function ProjectPage({
         navigationBasePath={`/${locale}`}
         alternateLocaleHref={`/${locale === "en" ? "fr" : "en"}/projects/${slug}`}
       />
-      <main
-        id="top"
-        className="mx-auto max-w-5xl px-6 pb-12 pt-24"
-      >
+      <main>
         <ProjectHero
+          project={project}
           label={labels.caseStudy}
-          title={project.title}
-          subtitle={project.subtitle}
-          logo={project.logo}
-        />
-
-        <ProjectMeta
+          durationLabel={isMarketPilot ? (locale === "fr" ? "Année" : "Year") : labels.duration}
           roleLabel={labels.role}
-          durationLabel={labels.duration}
           statusLabel={labels.status}
-          role={project.role}
-          duration={project.duration}
-          status={project.status}
+          stackLabel={labels.techStack}
+          showDemo={isMarketPilot}
+          showGallery={isMarketPilot}
         />
 
-        <ProjectOverview
-          title={labels.overview}
-          overview={project.overview}
-        />
+        <div className="v2-container grid gap-5 py-12 lg:grid-cols-2">
+          <ProjectOverview title={isMarketPilot && locale === "fr" ? "Contexte" : labels.overview} overview={project.overview} />
+          <ProjectObjectives title={labels.objectives} objectives={project.objectives} />
+        </div>
 
-        <ProjectObjectives
-          title={labels.objectives}
-          objectives={project.objectives}
-        />
+        <div className="v2-dark">
+          <div className="v2-container py-12">
+            <ProjectKeyFeatures title={labels.keyFeatures} features={project.keyFeatures} />
+          </div>
+        </div>
 
-        <ProjectTechStack
-          title={labels.techStack}
-          techStack={project.techStack}
-        />
+        <div className="v2-container grid gap-5 py-12 lg:grid-cols-2">
+          <ProjectArchitecture title={labels.architecture} architecture={project.architecture} />
+          <div className="grid gap-5">
+            <ProjectChallenges title={labels.challenges} challenges={project.challenges} />
+            <ProjectLessons title={labels.lessons} lessons={project.lessons} />
+          </div>
+          <div className="col-span-full"><ProjectNextSteps title={labels.nextSteps} nextSteps={project.nextSteps} /></div>
 
-        <ProjectKeyFeatures
-          title={labels.keyFeatures}
-          features={project.keyFeatures}
-        />
+          {!!project.gallery?.length && (
+            <div className="col-span-full"><ProjectGallery title={labels.gallery} images={project.gallery} /></div>
+          )}
 
-        <ProjectArchitecture
-          title={labels.architecture}
-          architecture={project.architecture}
-        />
-
-        <ProjectChallenges
-          title={labels.challenges}
-          challenges={project.challenges}
-        />
-
-        <ProjectLessons
-          title={labels.lessons}
-          lessons={project.lessons}
-        />
-
-        <ProjectNextSteps
-          title={labels.nextSteps}
-          nextSteps={project.nextSteps}
-        />
-
-        {project.gallery && (
-          <ProjectGallery
-            title={labels.gallery}
-            images={project.gallery}
-          />
-        )}
-
-        <ProjectActions
-          backLabel={labels.back}
-          githubLabel={labels.github}
-          demoLabel={project.demoLabel ?? labels.demo}
-          demoNote={project.demoNote}
-          backHref={`/${locale}#projects`}
-          githubUrl={project.githubUrl}
-          githubUrls={project.githubUrls}
-          liveUrl={project.liveUrl}
-        />
+          <div className="col-span-full">
+            <ProjectActions
+              backLabel={labels.back}
+              githubLabel={labels.github}
+              demoLabel={project.demoLabel ?? labels.demo}
+              demoNote={project.demoNote}
+              backHref={isMarketPilot ? undefined : `/${locale}#projects`}
+              githubUrl={project.githubUrl}
+              githubUrls={project.githubUrls}
+              liveUrl={project.liveUrl}
+            />
+          </div>
+        </div>
       </main>
       <Footer
         tagline={footerContent[locale].tagline}

@@ -26,7 +26,7 @@ export default function BusinessTechSteps({
           </article>
 
           {index < steps.length - 1 && (
-            <div className="py-2 text-center text-xl text-ocean lg:hidden">
+            <div className="py-2 text-center text-xl text-aqua lg:hidden">
               ↓
             </div>
           )}

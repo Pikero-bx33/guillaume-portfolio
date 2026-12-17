@@ -10,8 +10,8 @@ export default function Footer({
   const year = new Date().getFullYear();
 
   return (
-    <footer className="px-6 pb-8 pt-6">
-      <div className="mx-auto flex max-w-7xl flex-col gap-4 border-t border-sand pt-6 sm:flex-row sm:items-center sm:justify-between">
+    <footer className="border-t border-line bg-paper py-7">
+      <div className="v2-container flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <p className="font-semibold text-deep-blue">
             Guillaume Legros
@@ -29,9 +29,9 @@ export default function Footer({
 
           <a
             href="#top"
-            className="text-sm font-semibold text-ocean hover:underline"
+            className="v2-button v2-button-outline"
           >
-            ↑ {backToTop}
+            {backToTop}
           </a>
         </div>
       </div>

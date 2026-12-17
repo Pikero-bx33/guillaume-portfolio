@@ -1,79 +1,49 @@
 import Link from "next/link";
 import Image from "next/image";
 
-type HeroProps = {
-  content: {
-    eyebrow: string;
-    title: string;
-    description: string;
-    primaryCta: string;
-    secondaryCta: string;
-    cvLabel: string;
-    cvUrl: string;
-  };
-};
+import Arrow from "@/components/ui/Arrow";
+import type { HeroContent } from "@/data/home/hero";
+import type { Locale } from "@/types/locale";
 
-export default function Hero({ content }: HeroProps) {
+export default function Hero({ content, locale }: { content: HeroContent; locale: Locale }) {
+  const title = content.title.replace(/\.$/, "");
+  const titleBreak = title.lastIndexOf(locale === "fr" ? " au " : " code");
+  const firstLine = titleBreak < 0 ? "" : title.slice(0, titleBreak);
+  const accent = title.slice(titleBreak + 1);
 
   return (
-    <section
-      id="top"
-      className="scroll-mt-24 overflow-hidden bg-background px-6 pb-12 pt-10 sm:pb-14 sm:pt-12 lg:pb-16 lg:pt-16"
-    >
-      <div className="mx-auto grid max-w-7xl items-center gap-8 md:grid-cols-[1.3fr_0.7fr] md:gap-6 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12">
-        {/* Content */}
-        <div className="min-w-0 max-w-2xl">
-          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-ocean md:whitespace-nowrap">
-            {content.eyebrow}
-          </p>
-
-          <h1 className="mt-4 text-4xl font-bold leading-[1.05] tracking-tight text-deep-blue sm:text-5xl md:text-[3rem] md:whitespace-nowrap lg:text-6xl xl:text-7xl">
-            {content.title}
+    <section id="home-hero" className="v2-dark overflow-hidden">
+      <div className="v2-container grid items-center gap-3 py-12 md:grid-cols-[1.05fr_0.95fr] md:gap-8 md:py-18">
+        <div className="min-w-0">
+          <p className="v2-eyebrow">{content.eyebrow}</p>
+          <h1 className="mt-5 text-[clamp(3.1rem,7.3vw,7.5rem)] font-black leading-[0.94] tracking-[-0.075em]">
+            {firstLine && <>{firstLine}<br /> </>}
+            <span className="text-aqua">{accent}</span><span className="text-lavender">.</span>
           </h1>
-
-          <div className="mt-5 h-1 w-20 rounded-full bg-ocean" />
-
-          <p className="mt-6 max-w-xl text-lg leading-8 text-muted">
+          <p className="mt-6 max-w-xl text-base leading-7 text-night-muted md:text-lg">
             {content.description}
           </p>
-
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center lg:flex-nowrap">
-            <Link
-              href="#projects"
-              className="inline-flex items-center justify-center whitespace-nowrap rounded-xl bg-deep-blue px-6 py-3 text-sm font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-ocean focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ocean focus-visible:ring-offset-4"
-            >
-              {content.primaryCta}
-              <span className="ml-2">→</span>
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            <Link href="#projects" className="v2-button v2-button-acid">
+              {content.primaryCta}<Arrow />
             </Link>
-
-            <Link
-              href="#about"
-              className="inline-flex items-center justify-center whitespace-nowrap rounded-xl border border-ocean px-6 py-3 text-sm font-semibold text-deep-blue transition-all duration-200 hover:-translate-y-0.5 hover:bg-ocean hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ocean focus-visible:ring-offset-4"
-            >
+            <Link href="#about" className="v2-button v2-button-light">
               {content.secondaryCta}
             </Link>
-
-            <a
-              href={content.cvUrl}
-              download
-              className="inline-flex items-center justify-center whitespace-nowrap px-3 py-3 text-sm font-semibold text-ocean transition-colors hover:text-deep-blue"
-            >
-              {content.cvLabel} ↓
+            <a href={content.cvUrl} download className="v2-button text-white hover:bg-night-card">
+              {content.cvLabel} <span aria-hidden="true">↓</span>
             </a>
           </div>
         </div>
-
-        {/* Portrait */}
-        <div className="relative mx-auto w-[240px] sm:w-[280px] md:mx-0 md:w-full md:max-w-none lg:max-w-[560px] xl:max-w-[620px]">
-          <Image
-            src="/images/profile/guillaume-portrait.png"
-            alt="Portrait of Guillaume Legros"
-            width={1200}
-            height={1200}
-            priority
-            className="block h-auto w-full object-contain"
-          />
-        </div>
+        <Image
+          src="/images/profile/guillaume-portrait.png"
+          alt={locale === "fr" ? "Portrait de Guillaume Legros" : "Portrait of Guillaume Legros"}
+          width={1200}
+          height={1200}
+          sizes="(max-width: 767px) 360px, 45vw"
+          preload
+          className="mx-auto -mb-9 block h-auto w-full max-w-[360px] object-contain md:mb-0 md:max-w-[590px]"
+        />
       </div>
     </section>
   );

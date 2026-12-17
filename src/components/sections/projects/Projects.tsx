@@ -27,9 +27,9 @@ export default function Projects({ content, locale }: ProjectsProps) {
   return (
     <section
       id="projects"
-      className="scroll-mt-18 bg-background px-6 py-16"
+      className="bg-background py-16 md:py-22"
     >
-      <div className="mx-auto max-w-7xl">
+      <div className="v2-container">
         <ProjectsHeader
           eyebrow={content.eyebrow}
           title={content.title}

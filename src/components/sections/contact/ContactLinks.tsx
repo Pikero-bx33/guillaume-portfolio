@@ -5,6 +5,8 @@ import {
   faGithub,
 } from "@fortawesome/free-brands-svg-icons";
 
+import Arrow from "@/components/ui/Arrow";
+
 import type { ContactLink } from "@/types/contact";
 
 type ContactLinksProps = {
@@ -35,14 +37,14 @@ export default function ContactLinks({
           href={link.href}
           target={link.external ? "_blank" : undefined}
           rel={link.external ? "noopener noreferrer" : undefined}
-          className="inline-flex items-center justify-center gap-2 rounded-xl bg-white px-5 py-3 font-semibold text-deep-blue transition-all duration-200 hover:-translate-y-0.5 hover:bg-aqua focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-aqua focus-visible:ring-offset-4 focus-visible:ring-offset-deep-blue"
+          className={`v2-button ${link.label === "Email" ? "v2-button-acid" : "v2-button-light"}`}
         >
           <FontAwesomeIcon
             icon={getContactIcon(link.label)}
             className="h-4 w-4 shrink-0"
           />
 
-          {link.label}
+          {link.label}<Arrow />
         </a>
       ))}
     </div>

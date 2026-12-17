@@ -13,9 +13,9 @@ export default function BusinessTech({
   return (
     <section
       id="business-tech"
-      className="scroll-mt-18 bg-[#eef8f8] px-6 py-16"
+      className="bg-paper pb-16 md:pb-22"
     >
-      <div className="mx-auto max-w-7xl">
+      <div className="v2-container rounded-3xl bg-ocean p-6 text-white md:p-12">
         <BusinessTechHeader
           eyebrow={content.eyebrow}
           title={content.title}

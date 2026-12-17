@@ -113,7 +113,7 @@ export default async function HomePage({ params }: HomePageProps) {
       />
 
       <main>
-        <Hero content={heroContent[locale]} />
+        <Hero content={heroContent[locale]} locale={locale} />
         <About content={aboutContent[locale]} />
         <Career content={experienceContent[locale]} locale={locale} />
         <Skills content={skillsContent[locale]} />
@@ -122,11 +122,12 @@ export default async function HomePage({ params }: HomePageProps) {
         <Beyond content={beyondContent[locale]} />
         <Contact content={contactContent[locale]} />
 
-        <Footer
-          tagline={footerContent[locale].tagline}
-          backToTop={footerContent[locale].backToTop}
-        />
       </main>
+
+      <Footer
+        tagline={footerContent[locale].tagline}
+        backToTop={footerContent[locale].backToTop}
+      />
     </>
   );
 }

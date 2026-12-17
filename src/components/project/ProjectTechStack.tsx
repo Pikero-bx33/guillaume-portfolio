@@ -3,26 +3,19 @@ type ProjectTechStackProps = {
   techStack: string[];
 };
 
-export default function ProjectTechStack({
-  title,
-  techStack,
-}: ProjectTechStackProps) {
-  return (
-    <section className="border-t border-sand py-12">
-      <h2 className="text-2xl font-bold text-deep-blue">
-        {title}
-      </h2>
+export default function ProjectTechStack({ title, techStack }: ProjectTechStackProps) {
+  if (techStack.length === 0) return null;
 
-      <div className="mt-6 flex flex-wrap gap-3">
+  return (
+    <section className="col-span-full py-3">
+      <h2 className="text-sm font-bold text-white">{title}</h2>
+      <ul className="mt-3 flex flex-wrap gap-2">
         {techStack.map((technology) => (
-          <span
-            key={technology}
-            className="rounded-full bg-ocean px-4 py-2 text-sm font-medium text-white"
-          >
+          <li key={technology} className="rounded-full bg-[#dbe7ff] px-3 py-1.5 text-xs font-semibold text-deep-blue">
             {technology}
-          </span>
+          </li>
         ))}
-      </div>
+      </ul>
     </section>
   );
 }

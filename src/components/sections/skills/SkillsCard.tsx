@@ -6,7 +6,7 @@ type SkillsCardProps = {
 
 export default function SkillsCard({ group }: SkillsCardProps) {
   return (
-    <article className="rounded-2xl border border-sand bg-surface p-6">
+    <article className="rounded-2xl border border-sand bg-lavender p-6 first:bg-moss last:bg-mist">
       <h3 className="text-xl font-bold text-deep-blue">
         {group.title}
       </h3>
@@ -15,7 +15,7 @@ export default function SkillsCard({ group }: SkillsCardProps) {
         {group.skills.map((skill) => (
           <li
             key={skill}
-            className="rounded-full bg-background px-3 py-2 text-sm font-medium text-muted"
+            className="rounded-full bg-white/80 px-3 py-2 text-sm font-medium text-muted"
           >
             {skill}
           </li>

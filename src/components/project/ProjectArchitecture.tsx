@@ -8,7 +8,7 @@ export default function ProjectArchitecture({
   architecture,
 }: ProjectArchitectureProps) {
   return (
-    <section className="border-t border-sand py-12">
+    <section className="v2-panel">
       <h2 className="text-2xl font-bold text-deep-blue">
         {title}
       </h2>
@@ -17,7 +17,7 @@ export default function ProjectArchitecture({
         {architecture.map((item) => (
           <article
             key={item}
-            className="rounded-xl border border-sand bg-surface p-5"
+            className="rounded-xl border border-sand bg-lavender p-5"
           >
             <p className="leading-7 text-muted">{item}</p>
           </article>

@@ -8,7 +8,7 @@ export default function ProjectLessons({
   lessons,
 }: ProjectLessonsProps) {
   return (
-    <section className="border-t border-sand py-12">
+    <section className="v2-panel">
       <h2 className="text-2xl font-bold text-deep-blue">
         {title}
       </h2>
@@ -17,7 +17,7 @@ export default function ProjectLessons({
         {lessons.map((lesson) => (
           <li
             key={lesson}
-            className="rounded-xl bg-surface px-5 py-4 leading-7 text-muted"
+            className="rounded-xl bg-lavender px-5 py-4 leading-7 text-muted"
           >
             {lesson}
           </li>

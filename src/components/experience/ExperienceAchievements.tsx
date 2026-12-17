@@ -8,7 +8,7 @@ export default function ExperienceAchievements({
   achievements,
 }: ExperienceAchievementsProps) {
   return (
-    <section className="border-t border-sand py-12">
+    <section className="v2-panel">
       <h2 className="text-2xl font-bold text-deep-blue">
         {title}
       </h2>
@@ -17,7 +17,7 @@ export default function ExperienceAchievements({
         {achievements.map((achievement) => (
           <article
             key={achievement}
-            className="rounded-xl border-l-4 border-ocean bg-surface p-5"
+            className="rounded-xl border-l-4 border-ocean bg-lavender p-5"
           >
             <p className="leading-7 text-muted">
               {achievement}

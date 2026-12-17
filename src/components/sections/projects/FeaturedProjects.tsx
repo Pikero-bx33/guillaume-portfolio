@@ -1,4 +1,4 @@
-import FeaturedProjectCard from "./FeaturedProjectCard";
+import ProjectCard from "./ProjectCard";
 
 import type { Locale } from "@/types/locale";
 import type { Project } from "@/types/project";
@@ -22,9 +22,10 @@ export default function FeaturedProjects({
 
       <div className="grid gap-4 md:grid-cols-2">
         {projects.map((project) => (
-          <FeaturedProjectCard
+          <ProjectCard
             key={project.slug}
             project={project}
+            featured
             locale={locale}
           />
         ))}

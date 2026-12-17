@@ -11,9 +11,9 @@ export default function Beyond({ content }: BeyondProps) {
   return (
     <section
       id="beyond"
-      className="scroll-mt-18 bg-surface px-6 py-16"
+      className="bg-paper py-16 md:py-22"
     >
-      <div className="mx-auto max-w-7xl">
+      <div className="v2-container">
         <BeyondHeader
           eyebrow={content.eyebrow}
           title={content.title}

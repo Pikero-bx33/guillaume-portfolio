@@ -13,9 +13,9 @@ export default function Career({ content, locale }: CareerProps) {
   return (
     <section
       id="experience"
-      className="scroll-mt-18 bg-background px-6 py-16"
+      className="v2-dark bg-linear-to-br! from-[#172748] to-deep-blue py-16 md:py-22"
     >
-      <div className="mx-auto max-w-7xl">
+      <div className="v2-container">
         <CareerHeader
           eyebrow={content.eyebrow}
           title={content.title}

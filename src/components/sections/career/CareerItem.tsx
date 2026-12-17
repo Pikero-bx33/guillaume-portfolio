@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import Arrow from "@/components/ui/Arrow";
 import type { Experience } from "@/types/experience";
 import type { Locale } from "@/types/locale";
 
@@ -9,48 +10,25 @@ type CareerItemProps = {
   locale: Locale;
 };
 
-export default function CareerItem({
-  experience,
-  isLast,
-  locale,
-}: CareerItemProps) {
-  const learnMoreLabel =
-    locale === "fr" ? "En savoir plus" : "Learn more";
-
+export default function CareerItem({ experience, isLast, locale }: CareerItemProps) {
   return (
-    <article className="relative pb-10 pl-8 lg:pb-0 lg:pl-0 lg:pt-8">
+    <article className="relative pb-5 pl-7 last:pb-0 lg:pb-0 lg:pl-0 lg:pt-8">
       {!isLast && (
-        <div className="absolute left-[7px] top-4 h-full w-px bg-sand lg:hidden" />
+        <>
+          <div aria-hidden="true" className="absolute left-[6px] top-2 h-full w-px bg-[#6e8bb1] lg:hidden" />
+          <div aria-hidden="true" className="absolute left-2 top-[6px] hidden h-px w-[calc(100%+1.5rem)] bg-[#6e8bb1] lg:block" />
+        </>
       )}
-
-      {!isLast && (
-        <div className="absolute left-4 top-[7px] hidden h-px w-[calc(100%+1.5rem)] bg-sand lg:block" />
-      )}
-
-      <div className="absolute left-0 top-1.5 h-4 w-4 rounded-full bg-ocean lg:top-0" />
-
-      <p className="text-sm font-semibold text-ocean">
-        {experience.year}
-      </p>
-
-      <h3 className="mt-1 text-xl font-bold text-deep-blue">
-        {experience.company}
-      </h3>
-
-      <p className="mt-1 font-medium text-foreground">
-        {experience.role}
-      </p>
-
-      <p className="mt-3 leading-7 text-muted">
-        {experience.description}
-      </p>
-
+      <div aria-hidden="true" className="absolute left-0 top-2 size-3.5 rounded-full border-2 border-deep-blue bg-aqua lg:top-0" />
       <Link
         href={`/${locale}/experience/${experience.slug}`}
-        className="mt-4 inline-flex items-center text-sm font-semibold text-ocean transition-colors hover:text-deep-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ocean focus-visible:ring-offset-4"
+        className="v2-card-link flex h-full flex-col rounded-2xl border border-[#6e8bb1] bg-night-card p-5"
       >
-        {learnMoreLabel}
-        <span className="ml-1">→</span>
+        <p className="text-sm font-bold text-aqua">{experience.year}</p>
+        <h3 className="mt-2 text-xl font-bold">{experience.company}</h3>
+        <p className="mt-1 font-semibold text-night-muted">{experience.role}</p>
+        <p className="mt-3 text-sm leading-6 text-night-muted">{experience.description}</p>
+        <div className="mt-auto flex justify-end pt-4"><Arrow badge /></div>
       </Link>
     </article>
   );

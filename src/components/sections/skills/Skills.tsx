@@ -11,9 +11,9 @@ export default function Skills({ content }: SkillsProps) {
   return (
     <section
       id="skills"
-      className="scroll-mt-18 bg-surface px-6 py-16"
+      className="bg-paper py-16 md:py-22"
     >
-      <div className="mx-auto max-w-7xl">
+      <div className="v2-container">
         <SkillsHeader
           eyebrow={content.eyebrow}
           title={content.title}
@@ -22,7 +22,7 @@ export default function Skills({ content }: SkillsProps) {
 
         <SkillsGrid groups={content.groups} />
 
-        <p className="mt-8 text-lg font-semibold text-deep-blue">
+        <p className="mt-10 max-w-4xl text-pretty text-2xl font-extrabold leading-tight tracking-tight text-ocean sm:text-4xl">
           {content.closing}
         </p>
       </div>

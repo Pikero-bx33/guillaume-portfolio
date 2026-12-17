@@ -15,7 +15,7 @@ export default function BeyondHeader({
         {eyebrow}
       </p>
 
-      <h2 className="mt-3 text-3xl font-bold tracking-tight text-deep-blue sm:text-4xl">
+      <h2 className="mt-3 v2-section-title">
         {title}
       </h2>
 
