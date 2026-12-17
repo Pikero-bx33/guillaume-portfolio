@@ -46,6 +46,18 @@
   background: linear-gradient(110deg, #0b1528, #13243d);
 }
 
+.backLink {
+  justify-self: start;
+  color: #d5e0ee;
+  font-size: .875rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
+
+.backLink:hover { color: var(--color-aqua); }
+.backLink:focus-visible { outline: 2px solid var(--color-aqua); outline-offset: 4px; }
+
 .heroColumns,
 .heroCopy {
   display: grid;
@@ -398,7 +410,7 @@
   .mobileDemo { display: none; }
   .desktopDemo {
     display: block;
-    margin-block-start: .375rem;
+    margin-block-start: 1.25rem;
   }
   .stack { padding-top: .875rem; }
   .productVisual {
@@ -409,7 +421,6 @@
   .productDesktop { width: calc(100% - clamp(4rem, 7.08vw, 6.375rem)); inset: 9.8% auto auto 4.3%; }
   .productPhone { width: clamp(4.5rem, 8.26vw, 7.4375rem); inset: auto 4.94% 5.48% auto; }
   .columns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .features > :last-child:nth-child(odd) { grid-column: 1 / -1; }
   .card, .timelineCard { padding: 1.3125rem; }
   .card h3 { font-size: 1.5rem; }
   .copy, .bullets { font-size: 1rem; }

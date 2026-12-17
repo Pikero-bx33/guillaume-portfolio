@@ -12,6 +12,7 @@ import { projects } from "@/data/projects";
 import type { Locale } from "@/types/locale";
 
 import ProjectDetail from "@/components/detail/ProjectDetail";
+import ScrollToTop from "@/components/navigation/ScrollToTop";
 
 type ProjectPageProps = {
   params: Promise<{
@@ -93,6 +94,7 @@ export default async function ProjectPage({
 
   return (
     <>
+      <ScrollToTop trigger={slug} behavior="instant" />
       <Header
         navigation={navigation[locale]}
         locale={locale}

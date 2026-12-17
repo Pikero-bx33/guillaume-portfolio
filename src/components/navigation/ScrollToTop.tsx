@@ -4,18 +4,20 @@ import { useEffect } from "react";
 
 type ScrollToTopProps = {
   trigger: string;
+  behavior?: ScrollBehavior;
 };
 
 export default function ScrollToTop({
   trigger,
+  behavior = "smooth",
 }: ScrollToTopProps) {
   useEffect(() => {
     window.scrollTo({
       top: 0,
       left: 0,
-      behavior: "smooth",
+      behavior,
     });
-  }, [trigger]);
+  }, [trigger, behavior]);
 
   return null;
 }

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 
 import { faCirclePlay } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
@@ -10,6 +11,7 @@ import styles from "./detail.module.css";
 
 const copy = {
   fr: {
+    back: "Retour aux projets",
     hero: "Étude de cas",
     year: "Année",
     context: "Contexte",
@@ -22,6 +24,7 @@ const copy = {
     gallery: "Galerie",
   },
   en: {
+    back: "Go back to projects",
     hero: "Case study",
     year: "Year",
     context: "Context",
@@ -161,6 +164,9 @@ export default function ProjectDetail({
   return (
     <>
       <DetailBand className={styles.hero} tone="dark">
+        <Link href={`/${locale}#projects`} className={styles.backLink}>
+          {text.back}
+        </Link>
         <div className={`${styles.heroColumns} ${cover ? styles.projectHero : ""}`}>
           <div className={styles.heroCopy}>
             <p className={styles.eyebrow}>{text.hero}</p>
@@ -209,7 +215,7 @@ export default function ProjectDetail({
       {project.keyFeatures.length > 0 && (
         <DetailBand tone="dark">
           <DetailHeading eyebrow={text.features} title={text.featuresTitle} />
-          <div className={`${styles.columns} ${styles.features}`}>
+          <div className={styles.columns}>
             {project.keyFeatures.map((feature, index) => (
               <DetailCard key={feature} title={market?.featureCards[index]} entries={[feature]} tone="slate" />
             ))}
