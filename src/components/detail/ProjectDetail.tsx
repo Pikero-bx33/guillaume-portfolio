@@ -1,6 +1,7 @@
 import Image from "next/image";
 
-import Arrow from "@/components/ui/Arrow";
+import { faCirclePlay } from "@fortawesome/free-solid-svg-icons";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { projectUi } from "@/data/projects/ui";
 import type { Locale } from "@/types/locale";
 import type { ProjectDetails, ProjectImage } from "@/types/projectDetails";
@@ -37,7 +38,8 @@ const copy = {
 function DemoLink({ href, label }: { href: string; label: string }) {
   return (
     <a className="v2-button v2-button-acid" href={href} target="_blank" rel="noopener noreferrer">
-      {label}<Arrow />
+      {label}
+      <FontAwesomeIcon icon={faCirclePlay} aria-hidden="true" className="v2-arrow size-4 shrink-0" />
     </a>
   );
 }

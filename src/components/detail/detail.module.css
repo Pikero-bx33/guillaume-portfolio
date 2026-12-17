@@ -114,7 +114,10 @@
 
 .projectFacts .facts { display: contents; }
 
-.mobileDemo { grid-area: 2 / 2; }
+.mobileDemo {
+  grid-area: 2 / 2;
+  margin-block-start: .375rem;
+}
 
 .mobileDemo a {
   width: 100%;
@@ -393,7 +396,10 @@
   .experienceFacts .facts > div { padding: 1.1875rem; }
   .experienceFacts .facts dd { font-size: 1.3125rem; }
   .mobileDemo { display: none; }
-  .desktopDemo { display: block; }
+  .desktopDemo {
+    display: block;
+    margin-block-start: .375rem;
+  }
   .stack { padding-top: .875rem; }
   .productVisual {
     height: clamp(16.5rem, 30.42vw, 27.375rem);
@@ -474,6 +480,7 @@
 
 .actionLinks {
   display: flex;
+  margin-block-start: .375rem;
   flex-wrap: wrap;
   gap: .625rem;
 }
