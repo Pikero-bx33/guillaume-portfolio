@@ -1,6 +1,7 @@
 export type Highlight = {
   label: string;
   value: string;
+  logo?: { src: string; alt: string };
 };
 
 export type AboutContent = {
