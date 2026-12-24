@@ -105,7 +105,6 @@ export default async function ProjectPage({
         <ProjectDetail project={project} locale={locale} />
       </main>
       <Footer
-        tagline={footerContent[locale].tagline}
         backToTop={footerContent[locale].backToTop}
       />
     </>

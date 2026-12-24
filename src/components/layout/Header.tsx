@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
+import { brandTagline } from "@/data/home/footer";
 
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
@@ -118,10 +120,10 @@ export default function Header({
       >
         <div className="v2-container flex min-h-17 items-center justify-between gap-2 sm:gap-4">
           <Link href={`/${locale}#top`} className="flex min-w-0 items-center gap-2 sm:gap-3" onClick={() => setIsMenuOpen(false)}>
-            <span aria-hidden="true" className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-deep-blue text-lg font-black tracking-tighter text-white">G<span className="text-aqua">.</span></span>
+            <Image src="/images/brand/logo.svg" alt="" width={40} height={40} className="size-10 shrink-0" />
             <span className="min-w-0 leading-tight">
               <span className="block truncate text-[0.85rem] font-bold sm:text-base">Guillaume Legros</span>
-              <span className="block text-xs font-medium text-muted">Business × Code</span>
+              <span className="block text-xs font-medium text-muted">{brandTagline}</span>
             </span>
           </Link>
 

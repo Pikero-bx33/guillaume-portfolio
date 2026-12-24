@@ -125,7 +125,6 @@ export default async function HomePage({ params }: HomePageProps) {
       </main>
 
       <Footer
-        tagline={footerContent[locale].tagline}
         backToTop={footerContent[locale].backToTop}
       />
     </>

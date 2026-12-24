@@ -101,7 +101,6 @@ export default async function ExperiencePage({
       </main>
 
       <Footer
-        tagline={footerContent[locale].tagline}
         backToTop={footerContent[locale].backToTop}
       />
     </>
