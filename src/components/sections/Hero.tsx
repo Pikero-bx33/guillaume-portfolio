@@ -1,7 +1,9 @@
 import Link from "next/link";
 import Image from "next/image";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faDownload } from "@fortawesome/free-solid-svg-icons";
 
-import Arrow from "@/components/ui/Arrow";
+//import Arrow from "@/components/ui/Arrow";
 import type { HeroContent } from "@/data/home/hero";
 import type { Locale } from "@/types/locale";
 
@@ -22,13 +24,13 @@ export default function Hero({ content, locale }: { content: HeroContent; locale
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <Link href="#projects" className="v2-button v2-button-acid">
-              {content.primaryCta}<Arrow />
+              {content.primaryCta}
             </Link>
             <Link href="#about" className="v2-button v2-button-light">
               {content.secondaryCta}
             </Link>
             <a href={content.cvUrl} download className="v2-button text-white hover:bg-night-card">
-              {content.cvLabel} <span aria-hidden="true">↓</span>
+              {content.cvLabel} <FontAwesomeIcon icon={faDownload} aria-hidden="true" className="size-4 shrink-0" />
             </a>
           </div>
         </div>

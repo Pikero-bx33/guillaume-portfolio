@@ -1,4 +1,7 @@
 import Image from "next/image";
+import Link from "next/link";
+import { faChevronLeft } from "@fortawesome/free-solid-svg-icons";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
 import ExperienceSkills from "./ExperienceSkills";
 import { experienceUi } from "@/data/experiences/ui";
@@ -9,6 +12,7 @@ import styles from "./detail.module.css";
 
 const copy = {
   fr: {
+    back: "Retour au parcours",
     period: "Période",
     location: "Lieu",
     introduction: "Les bases de mon parcours B2B",
@@ -23,6 +27,7 @@ const copy = {
     lessons: "Enseignements",
   },
   en: {
+    back: "Go back to experience",
     period: "Period",
     location: "Location",
     introduction: "The foundations of my B2B career",
@@ -63,6 +68,10 @@ export default function ExperienceDetail({
   return (
     <>
       <DetailBand className={styles.hero} tone="dark">
+        <Link href={`/${locale}#experience`} className={`${styles.backLink} mb-4`}>
+          <FontAwesomeIcon icon={faChevronLeft} aria-hidden="true" className={styles.backIcon} style={{ width: 16, height: 16 }} />
+          {text.back}
+        </Link>
         <div className={`${styles.heroColumns} ${styles.experienceHero}`}>
           <div className={styles.heroCopy}>
             <p className={styles.eyebrow}>{isTraining ? ui.training : ui.experience}</p>

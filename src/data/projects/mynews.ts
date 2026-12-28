@@ -29,14 +29,12 @@ export const myNewsProject: Record<Locale, ProjectDetails> = {
 
     techStack: [
       "React Native",
-      "Expo SDK 58",
+      "Expo",
       "Expo Router",
       "TypeScript",
       "Redux Toolkit",
-      "Node.js",
       "Express",
       "MongoDB",
-      "Mongoose",
       "Better Auth",
       "TheNewsAPI",
       "Render",
@@ -152,14 +150,12 @@ export const myNewsProject: Record<Locale, ProjectDetails> = {
 
     techStack: [
       "React Native",
-      "Expo SDK 58",
+      "Expo",
       "Expo Router",
       "TypeScript",
       "Redux Toolkit",
-      "Node.js",
       "Express",
       "MongoDB",
-      "Mongoose",
       "Better Auth",
       "TheNewsAPI",
       "Render",

@@ -18,7 +18,7 @@ export const aboutContent: Record<Locale, AboutContent> = {
     ],
     paragraphs: [
       "My career has grown across sales, digital marketing, e-commerce and marketplaces, giving me a broad understanding of how businesses acquire customers, sell online and grow.",
-      "Along the way, I worked on email marketing, audience segmentation, landing pages, acquisition campaigns, SEO and SEA, before moving deeper into marketplace business development.",
+      /* "Acquiring and developing key accounts, selling marketplace solutions, and gaining hands-on experience in digital marketing through promotional campaigns, email marketing and search engine optimisation (SEO) have broadened my understanding of the customer journey.", */
       "Working closely with product and engineering teams made me increasingly curious about the technology behind digital products. That curiosity eventually led me to train in full-stack JavaScript development, adding hands-on technical skills to my business and digital marketing experience.",
     ],
   },
@@ -34,7 +34,7 @@ export const aboutContent: Record<Locale, AboutContent> = {
     ],
     paragraphs: [
       "Mon parcours s'est construit entre commerce, marketing digital, e-commerce et marketplaces, avec une vision assez large des leviers permettant d'acquérir des clients, vendre en ligne et développer une activité.",
-      "J'ai notamment travaillé sur des campagnes emailing, la segmentation d'audiences, des landing pages, l'acquisition, le SEO et le SEA, avant de poursuivre mon parcours dans le business development marketplace.",
+      /* "L'acquisition et le développement commercial de comptes clés, la vente de solutions marketplace tout comme mon expérience en marketing digital, à travers le pilotage de campagnes commerciales, d'emailing marketing ou l'optimisation du référencement naturel (SEO), m'a permis d'élargir ma compréhension du parcours client.", */
       "En travaillant au contact d'équipes produit et techniques, j'ai progressivement voulu comprendre ce qui se passait aussi sous le capot. Cette curiosité m'a conduit vers une formation Full-Stack JavaScript, ajoutant des compétences techniques concrètes à mon expérience business et marketing digital.",
     ],
   },

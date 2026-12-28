@@ -5,8 +5,6 @@ import {
   faGithub,
 } from "@fortawesome/free-brands-svg-icons";
 
-import Arrow from "@/components/ui/Arrow";
-
 import type { ContactLink } from "@/types/contact";
 
 type ContactLinksProps = {
@@ -44,7 +42,7 @@ export default function ContactLinks({
             className="h-4 w-4 shrink-0"
           />
 
-          {link.label}<Arrow />
+          {link.label}
         </a>
       ))}
     </div>

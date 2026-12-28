@@ -47,6 +47,9 @@
 }
 
 .backLink {
+  display: inline-flex;
+  align-items: center;
+  gap: .625rem;
   justify-self: start;
   color: #d5e0ee;
   font-size: .875rem;
@@ -54,6 +57,8 @@
   text-decoration: underline;
   text-underline-offset: .25em;
 }
+
+.backIcon { color: var(--color-aqua); flex: none; }
 
 .backLink:hover { color: var(--color-aqua); }
 .backLink:focus-visible { outline: 2px solid var(--color-aqua); outline-offset: 4px; }

@@ -22,7 +22,7 @@ export const cdiscountProExperience: Record<Locale, ExperienceDetails> = {
     responsibilities: [
       "Develop and manage B2B customer portfolios across several segments.",
       "Identify new business opportunities and acquire high-potential customers.",
-      "Manage commercial performance through revenue, margin and conversion indicators.",
+      "Manage commercial performance through revenue, margin, product mix and conversion indicators.",
       "Plan and manage B2B commercial and marketing campaigns.",
       "Create, send and monitor email marketing campaigns.",
       "Develop landing pages and dedicated B2B sector pages.",
@@ -150,7 +150,7 @@ export const cdiscountProExperience: Record<Locale, ExperienceDetails> = {
     responsibilities: [
       "Développer et gérer des portefeuilles clients B2B sur plusieurs segments.",
       "Identifier de nouvelles opportunités commerciales et acquérir des clients à fort potentiel.",
-      "Piloter la performance commerciale à travers le chiffre d'affaires, la marge et le taux de transformation.",
+      "Piloter la performance commerciale à travers le chiffre d'affaires, la marge, le mix-produits et le taux de transformation.",
       "Planifier et piloter les campagnes commerciales et marketing B2B.",
       "Construire, envoyer et suivre les campagnes emailing.",
       "Créer des landing pages et des pages dédiées aux secteurs métiers B2B.",

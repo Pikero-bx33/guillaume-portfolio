@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 
-import { faCirclePlay } from "@fortawesome/free-solid-svg-icons";
+import { faChevronLeft, faCirclePlay } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { projectUi } from "@/data/projects/ui";
 import type { Locale } from "@/types/locale";
@@ -12,7 +12,7 @@ import styles from "./detail.module.css";
 const copy = {
   fr: {
     back: "Retour aux projets",
-    hero: "Étude de cas",
+    hero: "Projet",
     year: "Année",
     context: "Contexte",
     contextTitle: "Le projet et ses objectifs",
@@ -25,7 +25,7 @@ const copy = {
   },
   en: {
     back: "Go back to projects",
-    hero: "Case study",
+    hero: "Project",
     year: "Year",
     context: "Context",
     contextTitle: "The project and its objectives",
@@ -165,6 +165,7 @@ export default function ProjectDetail({
     <>
       <DetailBand className={styles.hero} tone="dark">
         <Link href={`/${locale}#projects`} className={styles.backLink}>
+          <FontAwesomeIcon icon={faChevronLeft} aria-hidden="true" className={styles.backIcon} style={{ width: 16, height: 16 }} />
           {text.back}
         </Link>
         <div className={`${styles.heroColumns} ${cover ? styles.projectHero : ""}`}>

@@ -18,8 +18,8 @@ export const projectsContent: Record<Locale, ProjectsSectionContent> = {
         year: 2026,
         title: "MarketPilot AI",
         description:
-          "AI-assisted B2B prospecting app for comparing markets, finding merchants and qualifying prospects for a dropshipping offer with cited evidence.",
-        stack: ["Next.js", "TypeScript", "OpenAI", "MongoDB", "Better Auth"],
+          "AI-assisted B2B prospecting app for comparing markets, finding merchants and qualifying prospects for a dropshipping solution.",
+        stack: ["Next.js", "TypeScript", "OpenAI API", "MongoDB", "Better Auth", "Zod"],
         status: "featured",
         hasCaseStudy: true,
       },
@@ -123,17 +123,6 @@ export const projectsContent: Record<Locale, ProjectsSectionContent> = {
         status: "featured",
         hasCaseStudy: true,
       },
-
-      /* {
-        slug: "ai-sales-assistant-agent",
-        year: 2026,
-        title: "AI Sales Assistant Agent",
-        description:
-          "Future AI-powered sales assistant for customer acquisition workflows, from lead qualification to personalised outreach, to be built progressively after an OpenAI Academy learning path.",
-        stack: ["Next.js", "TypeScript", "OpenAI", "AI Agents"],
-        status: "coming-soon",
-        hasCaseStudy: false,
-      }, */
     ],
   },
 
@@ -153,8 +142,8 @@ export const projectsContent: Record<Locale, ProjectsSectionContent> = {
         year: 2026,
         title: "MarketPilot AI",
         description:
-          "Application de prospection B2B assistée par IA pour comparer les marchés, trouver des marchands et qualifier des prospects pour une offre de dropshipping à partir de sources citées.",
-        stack: ["Next.js", "TypeScript", "OpenAI", "MongoDB", "Better Auth"],
+          "Application de prospection B2B assistée par IA pour comparer les marchés, trouver des marchands et qualifier des prospects pour une solution de dropshipping.",
+        stack: ["Next.js", "TypeScript", "API OpenAI", "MongoDB", "Better Auth", "Zod"],
         status: "featured",
         hasCaseStudy: true,
       },

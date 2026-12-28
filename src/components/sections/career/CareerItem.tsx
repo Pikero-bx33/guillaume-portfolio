@@ -1,6 +1,7 @@
 import Link from "next/link";
 
-import Arrow from "@/components/ui/Arrow";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faCircleRight } from "@fortawesome/free-solid-svg-icons";
 import type { Experience } from "@/types/experience";
 import type { Locale } from "@/types/locale";
 
@@ -32,12 +33,12 @@ export default function CareerItem({ experience, isLast, locale }: CareerItemPro
 
       <Link
         href={`/${locale}/experience/${experience.slug}`}
-        className="v2-card-link flex flex-1 flex-col rounded-2xl border border-[#6e8bb1] bg-night-card p-5"
+        className="group v2-card-link flex flex-1 flex-col rounded-2xl border border-[#6e8bb1] bg-night-card p-5"
       >
         <h3 className="text-xl font-bold">{experience.company}</h3>
         <p className="mt-1 font-semibold text-night-muted">{experience.role}</p>
         <p className="mt-3 text-sm leading-6 text-night-muted">{experience.description}</p>
-        <div className="mt-auto flex justify-end pt-4"><Arrow badge /></div>
+        <div className="mt-auto flex justify-end pt-4"><FontAwesomeIcon icon={faCircleRight} aria-hidden="true" style={{ width: 40, height: 40 }} className="text-aqua transition-transform duration-200 motion-safe:group-hover:translate-x-1" /></div>
       </Link>
     </li>
   );

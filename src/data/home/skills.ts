@@ -13,10 +13,11 @@ export const skillsContent: Record<Locale, SkillsContent> = {
         skills: [
           "Business Development",
           "Marketplaces",
+          "Prospecting & Lead Sourcing",
           "Seller Acquisition",
           "B2B Sales",
           "MEDDIC / Discovery",
-          "Account Development",
+          "Dropshipping",
         ],
       },
       {
@@ -38,6 +39,7 @@ export const skillsContent: Record<Locale, SkillsContent> = {
           "Next.js",
           "TypeScript",
           "React Native",
+          "Expo",
           "Node.js",
           "Express",
           "MongoDB",
@@ -62,10 +64,11 @@ export const skillsContent: Record<Locale, SkillsContent> = {
         skills: [
           "Business Development",
           "Marketplaces",
+          "Prospection & sourcing",
           "Acquisition vendeurs",
           "Vente B2B",
           "MEDDIC / Discovery",
-          "Développement clients",
+          "Dropshipping",
         ],
       },
       {
@@ -87,6 +90,7 @@ export const skillsContent: Record<Locale, SkillsContent> = {
           "Next.js",
           "TypeScript",
           "React Native",
+          "Expo",
           "Node.js",
           "Express",
           "MongoDB",

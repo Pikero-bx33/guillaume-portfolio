@@ -11,7 +11,7 @@ export const contactContent: Record<Locale, ContactContent> = {
     links: [
       {
         label: "Email",
-        href: "mailto:guillaume.lg79@gmail.com",
+        href: "mailto:guillaume.lg79@gmail.com,legrosguillaume@yahoo.fr",
         external: false,
       },
       {
@@ -35,7 +35,7 @@ export const contactContent: Record<Locale, ContactContent> = {
     links: [
       {
         label: "Email",
-        href: "mailto:guillaume.lg79@gmail.com",
+        href: "mailto:guillaume.lg79@gmail.com,legrosguillaume@yahoo.fr",
         external: false,
       },
       {

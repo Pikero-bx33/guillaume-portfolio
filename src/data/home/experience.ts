@@ -27,7 +27,7 @@ export const experienceContent: Record<Locale, CareerContent> = {
         company: "Temu",
         role: "Senior Business Development",
         description:
-          "Recruited and developed local sellers for the French marketplace.",
+          "Recruited and developed local sellers for the French and EU marketplace.",
         slug: "temu",
       },
       {
@@ -58,7 +58,7 @@ export const experienceContent: Record<Locale, CareerContent> = {
         company: "Octopia",
         role: "Business Development — Dropshipping",
         description:
-          "Développement de l'acquisition marchands en France et en Europe pour la solution dropshipping d'Octopia.",
+          "Développement de l'acquisition de vendeurs en France et en Europe pour la solution dropshipping d'Octopia.",
         slug: "octopia",
       },
       {
@@ -66,7 +66,7 @@ export const experienceContent: Record<Locale, CareerContent> = {
         company: "Temu",
         role: "Senior Business Development",
         description:
-          "Recrutement et développement de vendeurs locaux pour la marketplace française.",
+          "Recrutement et développement de vendeurs locaux pour la marketplace française et EU.",
         slug: "temu",
       },
       {
