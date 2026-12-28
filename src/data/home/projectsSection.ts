@@ -43,12 +43,17 @@ export const projectsContent: Record<Locale, ProjectsSectionContent> = {
       },
 
       {
-        slug: "printforge",
+        slug: "dishcovery",
         year: 2026,
-        title: "PrintForge",
+        title: "Dishcovery",
         description:
-          "Responsive 3D model marketplace showcase built with Next.js App Router and TypeScript.",
-        stack: ["Next.js", "TypeScript", "Tailwind CSS"],
+          "A bilingual AI recipe generator built with structured recipe outputs, unique dish images and Redis-backed usage protection.",
+        stack: [
+          "Next.js",
+          "TypeScript",
+          "OpenAI",
+          "Redis",
+        ],
         status: "learning",
         hasCaseStudy: true,
       },
@@ -65,17 +70,12 @@ export const projectsContent: Record<Locale, ProjectsSectionContent> = {
       },
 
       {
-        slug: "dishcovery",
+        slug: "curio-lab",
         year: 2026,
-        title: "Dishcovery",
+        title: "Curio Lab",
         description:
-          "A bilingual AI recipe generator built with structured recipe outputs, unique dish images and Redis-backed usage protection.",
-        stack: [
-          "Next.js",
-          "TypeScript",
-          "OpenAI",
-          "Redis",
-        ],
+          "Quiz application built with Next.js and TypeScript to practice application logic.",
+        stack: ["Next.js", "TypeScript", "CSS", "Zod"],
         status: "learning",
         hasCaseStudy: true,
       },
@@ -103,12 +103,12 @@ export const projectsContent: Record<Locale, ProjectsSectionContent> = {
       },
 
       {
-        slug: "curio-lab",
+        slug: "printforge",
         year: 2026,
-        title: "Curio Lab",
+        title: "PrintForge",
         description:
-          "Quiz application built with Next.js and TypeScript to practice application logic.",
-        stack: ["Next.js", "TypeScript", "CSS", "Zod"],
+          "Responsive 3D model marketplace showcase built with Next.js App Router and TypeScript.",
+        stack: ["Next.js", "TypeScript", "Tailwind CSS"],
         status: "learning",
         hasCaseStudy: true,
       },
@@ -167,12 +167,17 @@ export const projectsContent: Record<Locale, ProjectsSectionContent> = {
       },
 
       {
-        slug: "printforge",
+        slug: "dishcovery",
         year: 2026,
-        title: "PrintForge",
+        title: "Dishcovery",
         description:
-          "Vitrine responsive d'une marketplace de modèles 3D développée avec Next.js App Router et TypeScript.",
-        stack: ["Next.js", "TypeScript", "Tailwind CSS"],
+          "Générateur de recettes bilingue combinant recettes structurées, images de plats générées par IA et protection des usages avec Redis.",
+        stack: [
+          "Next.js",
+          "TypeScript",
+          "OpenAI",
+          "Redis",
+        ],
         status: "learning",
         hasCaseStudy: true,
       },
@@ -189,17 +194,12 @@ export const projectsContent: Record<Locale, ProjectsSectionContent> = {
       },
 
       {
-        slug: "dishcovery",
+        slug: "curio-lab",
         year: 2026,
-        title: "Dishcovery",
+        title: "Curio Lab",
         description:
-          "Générateur de recettes bilingue combinant recettes structurées, images de plats générées par IA et protection des usages avec Redis.",
-        stack: [
-          "Next.js",
-          "TypeScript",
-          "OpenAI",
-          "Redis",
-        ],
+          "Application de quiz en Next.js et TypeScript pour approfondir la logique applicative.",
+        stack: ["Next.js", "TypeScript", "CSS", "Zod"],
         status: "learning",
         hasCaseStudy: true,
       },
@@ -227,12 +227,12 @@ export const projectsContent: Record<Locale, ProjectsSectionContent> = {
       },
 
       {
-        slug: "curio-lab",
+        slug: "printforge",
         year: 2026,
-        title: "Curio Lab",
+        title: "PrintForge",
         description:
-          "Application de quiz en Next.js et TypeScript pour approfondir la logique applicative.",
-        stack: ["Next.js", "TypeScript", "CSS", "Zod"],
+          "Vitrine responsive d'une marketplace de modèles 3D développée avec Next.js App Router et TypeScript.",
+        stack: ["Next.js", "TypeScript", "Tailwind CSS"],
         status: "learning",
         hasCaseStudy: true,
       },
